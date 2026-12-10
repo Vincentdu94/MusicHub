@@ -1,4 +1,4 @@
-body {
+body{
 
 background:#121212;
 
@@ -9,7 +9,8 @@ font-family:Arial,sans-serif;
 }
 
 
-.navbar {
+
+.navbar{
 
 padding:20px;
 
@@ -19,7 +20,7 @@ background:#000 !important;
 
 
 
-.btn-outline-success {
+.btn-outline-success{
 
 border-color:#1db954;
 
@@ -29,7 +30,7 @@ color:#1db954;
 
 
 
-.btn-outline-success:hover {
+.btn-outline-success:hover{
 
 background:#1db954;
 
@@ -39,31 +40,27 @@ color:white;
 
 
 
-.btn-outline-warning {
-
-color:#ffc107;
+.btn-outline-warning{
 
 border-color:#ffc107;
 
-}
-
-
-
-.hero {
-
-background:linear-gradient(
-135deg,
-#1db954,
-#191414
-);
-
-padding:80px 20px;
+color:#ffc107;
 
 }
 
 
 
-.form-control {
+.btn-outline-info{
+
+border-color:#0dcaf0;
+
+color:#0dcaf0;
+
+}
+
+
+
+.form-control{
 
 background:#222;
 
@@ -75,7 +72,7 @@ border:none;
 
 
 
-.form-control::placeholder {
+.form-control::placeholder{
 
 color:#aaa;
 
@@ -83,7 +80,7 @@ color:#aaa;
 
 
 
-.album-card {
+.album-card{
 
 background:#1e1e1e;
 
@@ -101,7 +98,7 @@ transition:.3s;
 
 
 
-.album-card:hover {
+.album-card:hover{
 
 transform:translateY(-10px);
 
@@ -109,7 +106,7 @@ transform:translateY(-10px);
 
 
 
-.album-card img {
+.album-card img{
 
 width:100%;
 
@@ -121,7 +118,7 @@ object-fit:cover;
 
 
 
-.album-card .card-body {
+.album-card .card-body{
 
 padding:25px;
 
@@ -129,7 +126,7 @@ padding:25px;
 
 
 
-.artist {
+.artist{
 
 color:#1db954;
 
@@ -139,37 +136,7 @@ font-weight:bold;
 
 
 
-.btn-success {
-
-background:#1db954;
-
-border:none;
-
-}
-
-
-
-.btn-danger {
-
-background:#e63946;
-
-border:none;
-
-}
-
-
-
-.btn-primary {
-
-background:#3498db;
-
-border:none;
-
-}
-
-
-
-.album-detail {
+.profile-card{
 
 background:#1e1e1e;
 
@@ -179,42 +146,14 @@ border:none;
 
 border-radius:20px;
 
-overflow:hidden;
+text-align:center;
 
 }
 
 
 
-.album-detail img {
+.profile-card h1{
 
-width:100%;
-
-max-height:500px;
-
-object-fit:cover;
-
-}
-
-
-
-.album-detail .card-body {
-
-padding:40px;
-
-}
-
-
-
-.album-detail li {
-
-background:#222;
-
-padding:15px;
-
-margin-bottom:10px;
-
-border-radius:10px;
-
-list-style:none;
+font-size:80px;
 
 }
