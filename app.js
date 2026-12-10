@@ -1,254 +1,136 @@
-console.log("MusicHub chargé");
+<!DOCTYPE html>
+<html lang="en">
 
-const app = Vue.createApp({
+<head>
 
-    data() {
-        return {
+    <meta charset="UTF-8">
 
-            favorites: [],
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            search: "",
+    <title>MusicHub</title>
 
-            albums: [
 
-                {
-                    id: 1,
-                    title: "After Hours",
-                    artist: "The Weeknd",
-                    genre: "Pop",
-                    year: 2020,
-                    image: "https://picsum.photos/400/400?1"
-                },
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-                {
-                    id: 2,
-                    title: "DAMN.",
-                    artist: "Kendrick Lamar",
-                    genre: "Rap",
-                    year: 2017,
-                    image: "https://picsum.photos/400/400?2"
-                },
+    <link rel="stylesheet" href="style.css">
 
-                {
-                    id: 3,
-                    title: "1989",
-                    artist: "Taylor Swift",
-                    genre: "Pop",
-                    year: 2014,
-                    image: "https://picsum.photos/400/400?3"
-                },
 
-                {
-                    id: 4,
-                    title: "Future Nostalgia",
-                    artist: "Dua Lipa",
-                    genre: "Pop",
-                    year: 2020,
-                    image: "https://picsum.photos/400/400?4"
-                },
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-                {
-                    id: 5,
-                    title: "Astroworld",
-                    artist: "Travis Scott",
-                    genre: "Rap",
-                    year: 2018,
-                    image: "https://picsum.photos/400/400?5"
-                },
 
-                {
-                    id: 6,
-                    title: "Divide",
-                    artist: "Ed Sheeran",
-                    genre: "Pop",
-                    year: 2017,
-                    image: "https://picsum.photos/400/400?6"
-                }
+</head>
 
-            ]
 
-        }
-    },
+<body>
 
 
-    computed: {
+<div id="app">
 
-        filteredAlbums() {
 
-            if (this.search.trim() === "") {
+    <nav class="navbar navbar-dark bg-black">
 
-                return this.albums;
+        <div class="container">
 
-            }
-
-
-            return this.albums.filter(album => {
-
-                return (
-
-                    album.title.toLowerCase()
-                    .includes(this.search.toLowerCase())
-
-                    ||
-
-                    album.artist.toLowerCase()
-                    .includes(this.search.toLowerCase())
-
-                    ||
-
-                    album.genre.toLowerCase()
-                    .includes(this.search.toLowerCase())
-
-                );
-
-            });
-
-        }
-
-    },
-
-
-    methods: {
-
-        addFavorite(album) {
-
-            if (!this.favorites.some(fav => fav.id === album.id)) {
-
-                this.favorites.push(album);
-
-            }
-
-        },
-
-
-        removeFavorite(album) {
-
-            this.favorites = this.favorites.filter(
-                fav => fav.id !== album.id
-            );
-
-        },
-
-
-        handleFavorite(album, status) {
-
-            if (status) {
-
-                this.addFavorite(album);
-
-            }
-
-            else {
-
-                this.removeFavorite(album);
-
-            }
-
-        }
-
-    }
-
-
-});
-
-
-
-app.component("album-card", {
-
-    props: {
-
-        album: Object
-
-    },
-
-
-    data() {
-
-        return {
-
-            favorite:false
-
-        }
-
-    },
-
-
-    methods: {
-
-        toggleFavorite() {
-
-            this.favorite = !this.favorite;
-
-
-            this.$emit(
-                "favorite-change",
-                this.album,
-                this.favorite
-            );
-
-        }
-
-    },
-
-
-    template:`
-
-    <div class="card album-card shadow">
-
-        <img 
-        :src="album.image"
-        class="card-img-top"
-        :alt="album.title">
-
-
-        <div class="card-body">
-
-
-            <h4>
-                {{ album.title }}
-            </h4>
-
-
-            <p class="artist">
-                {{ album.artist }}
-            </p>
-
-
-            <span class="badge bg-success">
-                {{ album.genre }}
+            <span class="navbar-brand fw-bold">
+                🎵 MusicHub
             </span>
 
 
-            <p class="mt-3">
-                Released : {{ album.year }}
+            <span class="text-white">
+                ❤️ Favorites ({{ favorites.length }})
+            </span>
+
+        </div>
+
+    </nav>
+
+
+
+
+    <section class="hero">
+
+        <div class="container text-center">
+
+            <h1>
+                Discover Your Favorite Music
+            </h1>
+
+
+            <p>
+                Search albums and create your collection.
             </p>
-
-
-            <button
-
-            class="btn w-100"
-
-            :class="favorite ? 'btn-danger':'btn-success'"
-
-            @click="toggleFavorite">
-
-
-            {{favorite ? "💔 Remove Favorite":"❤️ Add Favorite"}}
-
-
-            </button>
 
 
         </div>
 
+    </section>
+
+
+
+
+    <div class="container my-5">
+
+
+        <input
+
+        class="form-control form-control-lg mb-5"
+
+        placeholder="🔍 Search..."
+
+        v-model="search"
+
+
+        >
+
+
+
+
+        <div class="row">
+
+
+            <div
+
+            class="col-lg-4 col-md-6 mb-4"
+
+            v-for="album in filteredAlbums"
+
+            :key="album.id"
+
+
+            >
+
+
+                <album-card
+
+                :album="album"
+
+                @favorite-change="handleFavorite"
+
+                >
+
+                </album-card>
+
+
+            </div>
+
+
+        </div>
+
+
     </div>
 
-    `
-
-});
 
 
+</div>
 
-app.mount("#app");
 
-app.mount("#app")
+
+<script src="app.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
