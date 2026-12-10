@@ -1,4 +1,6 @@
-/* GLOBAL */
+/* =========================
+   GLOBAL
+========================= */
 
 body {
 
@@ -12,7 +14,9 @@ body {
 
 
 
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
 .navbar {
 
@@ -25,13 +29,18 @@ body {
 
 .navbar h3 {
 
-    margin: 0;
+    font-weight: bold;
 
 }
 
 
 
-/* BUTTONS NAVIGATION */
+
+
+/* =========================
+   BUTTONS NAVIGATION
+========================= */
+
 
 .btn-outline-success {
 
@@ -54,7 +63,12 @@ body {
 
 
 
-/* HERO */
+
+
+/* =========================
+   HERO
+========================= */
+
 
 .hero {
 
@@ -66,9 +80,8 @@ body {
 
     padding: 80px 20px;
 
-    margin-bottom: 40px;
-
 }
+
 
 
 .hero h1 {
@@ -78,6 +91,7 @@ body {
     font-weight: bold;
 
 }
+
 
 
 .hero p {
@@ -90,7 +104,12 @@ body {
 
 
 
-/* SEARCH BAR */
+
+
+/* =========================
+   SEARCH
+========================= */
+
 
 .form-control {
 
@@ -103,6 +122,7 @@ body {
     padding: 15px;
 
 }
+
 
 
 .form-control:focus {
@@ -118,6 +138,7 @@ body {
 }
 
 
+
 .form-control::placeholder {
 
     color: #aaa;
@@ -126,7 +147,12 @@ body {
 
 
 
-/* TITLES */
+
+
+/* =========================
+   TITLES
+========================= */
+
 
 h2 {
 
@@ -138,7 +164,12 @@ h2 {
 
 
 
-/* ALBUM CARDS */
+
+
+/* =========================
+   ALBUM CARDS
+========================= */
+
 
 .album-card {
 
@@ -170,7 +201,9 @@ h2 {
 
 
 
-/* IMAGES */
+
+
+/* IMAGE */
 
 .album-card img {
 
@@ -184,13 +217,17 @@ h2 {
 
 
 
-/* CARD BODY */
+
+
+/* CARD CONTENT */
+
 
 .album-card .card-body {
 
     padding: 25px;
 
 }
+
 
 
 .album-card h4 {
@@ -201,40 +238,29 @@ h2 {
 
 
 
-/* ARTIST NAME */
+
+
+/* ARTIST */
+
 
 .artist {
 
     color: #1db954;
 
+    font-weight: bold;
+
     font-size: 18px;
 
-    font-weight: bold;
-
 }
 
 
 
-/* ARTIST PAGE CARDS */
-
-.album-card h3 {
-
-    color: #1db954;
-
-    font-weight: bold;
-
-}
 
 
-.album-card p {
+/* =========================
+   FAVORITES BUTTONS
+========================= */
 
-    color: #ddd;
-
-}
-
-
-
-/* FAVORITE BUTTON */
 
 .btn-success {
 
@@ -245,6 +271,7 @@ h2 {
     font-weight: bold;
 
 }
+
 
 
 .btn-success:hover {
@@ -266,6 +293,7 @@ h2 {
 }
 
 
+
 .btn-danger:hover {
 
     background: #c92f3c;
@@ -274,17 +302,114 @@ h2 {
 
 
 
-/* ARTIST VIEW BUTTON */
 
-.album-card .btn-success {
 
-    margin-top: 15px;
+/* =========================
+   DETAIL PAGE
+========================= */
+
+
+.album-detail {
+
+    background: #1e1e1e;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 20px;
+
+    overflow: hidden;
 
 }
 
 
 
-/* RESPONSIVE */
+.album-detail img {
+
+    width: 100%;
+
+    max-height: 500px;
+
+    object-fit: cover;
+
+}
+
+
+
+.album-detail .card-body {
+
+    padding: 40px;
+
+}
+
+
+
+.album-detail h1 {
+
+    font-size: 45px;
+
+    font-weight: bold;
+
+}
+
+
+
+.album-detail h3 {
+
+    margin-top: 25px;
+
+}
+
+
+
+
+
+/* TRACKLIST */
+
+
+.album-detail ul {
+
+    list-style: none;
+
+    padding: 0;
+
+}
+
+
+
+.album-detail li {
+
+    background: #222;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+
+}
+
+
+
+.album-detail li:hover {
+
+    background: #1db954;
+
+    color: black;
+
+}
+
+
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 
 @media(max-width:768px){
 
@@ -296,9 +421,18 @@ h2 {
     }
 
 
+
     .album-card img {
 
         height: 250px;
+
+    }
+
+
+
+    .album-detail h1 {
+
+        font-size: 35px;
 
     }
 
