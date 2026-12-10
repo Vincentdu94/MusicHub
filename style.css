@@ -1,10 +1,10 @@
 body{
 
-    background:#121212;
+background:#121212;
 
-    color:white;
+color:white;
 
-    font-family:Arial, sans-serif;
+font-family:Arial,sans-serif;
 
 }
 
@@ -12,7 +12,7 @@ body{
 
 .navbar{
 
-    padding:20px;
+padding:20px;
 
 }
 
@@ -20,16 +20,13 @@ body{
 
 .hero{
 
+background:linear-gradient(
+135deg,
+#1db954,
+#191414
+);
 
-    background:linear-gradient(
-        135deg,
-        #1db954,
-        #191414
-    );
-
-
-    padding:80px 20px;
-
+padding:80px 20px;
 
 }
 
@@ -37,9 +34,9 @@ body{
 
 .hero h1{
 
-    font-size:50px;
+font-size:50px;
 
-    font-weight:bold;
+font-weight:bold;
 
 }
 
@@ -47,13 +44,11 @@ body{
 
 .form-control{
 
+background:#222;
 
-    background:#222;
+color:white;
 
-    color:white;
-
-    border:none;
-
+border:none;
 
 }
 
@@ -61,7 +56,7 @@ body{
 
 .form-control::placeholder{
 
-    color:#aaa;
+color:#aaa;
 
 }
 
@@ -69,19 +64,17 @@ body{
 
 .album-card{
 
+background:#1e1e1e;
 
-    background:#1e1e1e;
+color:white;
 
-    color:white;
+border:none;
 
-    border:none;
+border-radius:20px;
 
-    border-radius:20px;
+overflow:hidden;
 
-    overflow:hidden;
-
-    transition:.3s;
-
+transition:.3s;
 
 }
 
@@ -89,9 +82,7 @@ body{
 
 .album-card:hover{
 
-
-    transform:translateY(-10px);
-
+transform:translateY(-10px);
 
 }
 
@@ -99,13 +90,11 @@ body{
 
 .album-card img{
 
+height:300px;
 
-    height:300px;
+width:100%;
 
-    object-fit:cover;
-
-    width:100%;
-
+object-fit:cover;
 
 }
 
@@ -113,11 +102,9 @@ body{
 
 .artist{
 
+color:#1db954;
 
-    color:#1db954;
-
-    font-weight:bold;
-
+font-weight:bold;
 
 }
 
@@ -125,11 +112,9 @@ body{
 
 .btn-success{
 
+background:#1db954;
 
-    background:#1db954;
-
-    border:none;
-
+border:none;
 
 }
 
