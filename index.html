@@ -63,10 +63,19 @@ Artists
 
 
 <button
-class="btn btn-outline-warning"
+class="btn btn-outline-warning me-2"
 @click="page='favorites'"
 >
-❤️ Favorites ({{favorites.length}})
+❤️ {{favorites.length}}
+</button>
+
+
+
+<button
+class="btn btn-outline-info"
+@click="page='profile'"
+>
+👤 Profile
 </button>
 
 
@@ -82,12 +91,111 @@ class="btn btn-outline-warning"
 
 
 
+
+<!-- PROFILE BUTTON AREA -->
+
+
+<div
+v-if="page==='profile'"
+class="container my-5"
+>
+
+
+<h2>
+👤 My Profile
+</h2>
+
+
+
+<div class="card profile-card p-5">
+
+
+<h1>
+{{profile.avatar}}
+</h1>
+
+
+
+<input
+
+class="form-control mb-3"
+
+v-model="profile.name"
+
+placeholder="Your username"
+
+>
+
+
+
+<select
+
+class="form-control mb-3"
+
+v-model="profile.avatar"
+
+>
+
+
+<option>
+🎧
+</option>
+
+<option>
+🎤
+</option>
+
+<option>
+🎸
+</option>
+
+<option>
+🔥
+</option>
+
+<option>
+⭐
+</option>
+
+
+</select>
+
+
+
+
+<button
+
+class="btn btn-success"
+
+@click="saveProfile"
+
+>
+
+Save profile
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
 <!-- ALBUMS -->
 
 
 <div
+
 v-if="page==='albums'"
+
 class="container my-5"
+
 >
 
 
@@ -127,11 +235,7 @@ v-for="album in filteredAlbums"
 
 :album="album"
 
-:favorites="favorites"
-
 @favorite-change="handleFavorite"
-
-@click="openAlbum(album)"
 
 >
 
@@ -164,24 +268,8 @@ class="container my-5"
 
 
 <h2>
-❤️ My Favorites
+❤️ Favorites
 </h2>
-
-
-
-<div
-
-v-if="favorites.length===0"
-
-class="alert alert-dark"
-
->
-
-No favorite albums yet.
-
-</div>
-
-
 
 
 
@@ -190,7 +278,7 @@ No favorite albums yet.
 
 <div
 
-class="col-lg-4 col-md-6 mb-4"
+class="col-lg-4 mb-4"
 
 v-for="album in favorites"
 
@@ -216,172 +304,8 @@ v-for="album in favorites"
 </div>
 
 
-
 </div>
 
-
-
-
-
-
-
-<!-- ARTISTS -->
-
-
-<div
-
-v-if="page==='artists'"
-
-class="container my-5"
-
->
-
-
-<h2>
-🎤 Artists
-</h2>
-
-
-
-<div class="row">
-
-
-<div
-
-class="col-lg-4 mb-4"
-
-v-for="artist in artists"
-
-:key="artist"
-
->
-
-
-<div class="card album-card p-4">
-
-
-<h3>
-🎤 {{artist}}
-</h3>
-
-
-<p>
-{{countAlbums(artist)}} album(s)
-</p>
-
-
-<button
-
-class="btn btn-success"
-
-@click="searchArtist(artist)"
-
->
-View albums
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-<!-- DETAILS -->
-
-
-<div
-
-v-if="page==='detail'"
-
-class="container my-5"
-
->
-
-
-<button
-
-class="btn btn-success mb-4"
-
-@click="page='albums'"
-
->
-
-⬅ Back
-
-</button>
-
-
-
-<div class="card album-detail">
-
-
-<img :src="selectedAlbum.image">
-
-
-<div class="card-body">
-
-
-<h1>
-{{selectedAlbum.title}}
-</h1>
-
-
-<h3 class="artist">
-{{selectedAlbum.artist}}
-</h3>
-
-
-<p>
-🎵 {{selectedAlbum.genre}}
-</p>
-
-
-<p>
-📅 {{selectedAlbum.year}}
-</p>
-
-
-<p>
-{{selectedAlbum.description}}
-</p>
-
-
-<h3>
-🎶 Tracklist
-</h3>
-
-
-<ul>
-
-
-<li v-for="song in selectedAlbum.tracks">
-
-{{song}}
-
-</li>
-
-
-</ul>
-
-
-</div>
-
-
-</div>
-
-
-</div>
 
 
 
