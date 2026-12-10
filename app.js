@@ -5,6 +5,8 @@ data(){
 return{
 
 
+page:"albums",
+
 search:"",
 
 favorites:[],
@@ -72,6 +74,7 @@ image:"https://picsum.photos/400/400?5"
 
 
 
+
 computed:{
 
 
@@ -96,14 +99,32 @@ album.artist.toLowerCase().includes(text)
 
 album.genre.toLowerCase().includes(text)
 
-
 );
 
 
 });
 
 
+},
+
+
+
+artists(){
+
+
+return [
+
+...new Set(
+
+this.albums.map(album=>album.artist)
+
+)
+
+];
+
+
 }
+
 
 
 },
@@ -114,17 +135,42 @@ album.genre.toLowerCase().includes(text)
 methods:{
 
 
+countAlbums(artist){
+
+
+return this.albums.filter(
+
+album=>album.artist===artist
+
+).length;
+
+
+},
+
+
+
+searchArtist(artist){
+
+
+this.page="albums";
+
+this.search=artist;
+
+
+},
+
+
+
 handleFavorite(album,status){
 
 
 if(status){
 
 
-if(!this.favorites.some(f=>f.id===album.id)){
+if(!this.favorites.includes(album)){
 
 
 this.favorites.push(album);
-
 
 }
 
@@ -147,12 +193,12 @@ fav=>fav.id!==album.id
 }
 
 
+
 }
 
 
 
 });
-
 
 
 
@@ -165,13 +211,10 @@ app.component("album-card",{
 props:{
 
 
-album:Object,
-
-favorites:Array
+album:Object
 
 
 },
-
 
 
 
@@ -188,7 +231,6 @@ favorite:false
 
 
 },
-
 
 
 
@@ -229,59 +271,44 @@ template:`
 <img :src="album.image">
 
 
-
 <div class="card-body">
 
 
 <h4>
-
 {{album.title}}
-
 </h4>
 
 
-
 <p class="artist">
-
 {{album.artist}}
-
 </p>
 
 
-
 <p>
-
 🎵 {{album.genre}}
-
 </p>
-
 
 
 <p>
-
 📅 {{album.year}}
-
 </p>
-
 
 
 <button
 
 class="btn w-100"
 
-:class="favorite ? 'btn-danger':'btn-success'"
+:class="favorite?'btn-danger':'btn-success'"
 
 @click="toggleFavorite"
-
 
 >
 
 
-{{favorite ? "💔 Remove":"❤️ Add Favorite"}}
+{{favorite?"💔 Remove":"❤️ Favorite"}}
 
 
 </button>
-
 
 
 </div>
@@ -295,7 +322,6 @@ class="btn w-100"
 
 
 });
-
 
 
 
