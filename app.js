@@ -9,7 +9,7 @@ page:"albums",
 
 search:"",
 
-favorites:[],
+favorites:JSON.parse(localStorage.getItem("favorites")) || [],
 
 selectedAlbum:null,
 
@@ -24,15 +24,12 @@ artist:"The Weeknd",
 genre:"Pop",
 year:2020,
 image:"https://picsum.photos/400/400?1",
-
-description:"A dark and atmospheric album mixing pop and R&B influences.",
-
+description:"Dark pop album with a cinematic atmosphere.",
 tracks:[
 "Blinding Lights",
 "Save Your Tears",
 "After Hours"
 ]
-
 },
 
 
@@ -43,15 +40,12 @@ artist:"Kendrick Lamar",
 genre:"Rap",
 year:2017,
 image:"https://picsum.photos/400/400?2",
-
-description:"A powerful rap album with deep storytelling.",
-
+description:"A powerful rap album with deep lyrics.",
 tracks:[
 "HUMBLE.",
 "DNA.",
 "LOVE."
 ]
-
 },
 
 
@@ -62,15 +56,12 @@ artist:"Taylor Swift",
 genre:"Pop",
 year:2014,
 image:"https://picsum.photos/400/400?3",
-
-description:"A famous pop album with many worldwide hits.",
-
+description:"A successful pop album.",
 tracks:[
 "Blank Space",
 "Style",
 "Wildest Dreams"
 ]
-
 }
 
 
@@ -80,7 +71,6 @@ tracks:[
 }
 
 },
-
 
 
 
@@ -93,10 +83,8 @@ filteredAlbums(){
 let text=this.search.toLowerCase();
 
 
-return this.albums.filter(album=>{
+return this.albums.filter(album=>
 
-
-return (
 
 album.title.toLowerCase().includes(text)
 
@@ -108,10 +96,18 @@ album.artist.toLowerCase().includes(text)
 
 album.genre.toLowerCase().includes(text)
 
+
 );
 
 
-});
+},
+
+
+
+artists(){
+
+
+return [...new Set(this.albums.map(a=>a.artist))];
 
 
 }
@@ -122,20 +118,36 @@ album.genre.toLowerCase().includes(text)
 
 
 
-
 methods:{
 
 
 openAlbum(album){
 
-
 this.selectedAlbum=album;
 
 this.page="detail";
 
+},
+
+
+
+countAlbums(artist){
+
+return this.albums.filter(
+a=>a.artist===artist
+).length;
 
 },
 
+
+
+searchArtist(artist){
+
+this.page="albums";
+
+this.search=artist;
+
+},
 
 
 
@@ -145,11 +157,9 @@ handleFavorite(album,status){
 if(status){
 
 
-if(!this.favorites.includes(album)){
-
+if(!this.favorites.some(f=>f.id===album.id)){
 
 this.favorites.push(album);
-
 
 }
 
@@ -161,12 +171,21 @@ else{
 
 this.favorites=this.favorites.filter(
 
-fav=>fav.id!==album.id
+f=>f.id!==album.id
 
 );
 
 
 }
+
+
+localStorage.setItem(
+
+"favorites",
+
+JSON.stringify(this.favorites)
+
+);
 
 
 }
@@ -188,12 +207,9 @@ fav=>fav.id!==album.id
 app.component("album-card",{
 
 
-
 props:{
 
-
 album:Object
-
 
 },
 
@@ -201,15 +217,19 @@ album:Object
 
 data(){
 
-
 return{
-
 
 favorite:false
 
-
 }
 
+},
+
+
+
+mounted(){
+
+this.favorite=false;
 
 },
 
@@ -242,6 +262,7 @@ this.favorite
 
 
 
+
 template:`
 
 
@@ -255,23 +276,17 @@ template:`
 
 
 <h4>
-
 {{album.title}}
-
 </h4>
 
 
 <p class="artist">
-
 {{album.artist}}
-
 </p>
 
 
 <p>
-
 🎵 {{album.genre}}
-
 </p>
 
 
@@ -286,7 +301,6 @@ class="btn btn-primary w-100 mb-2"
 View details
 
 </button>
-
 
 
 <button
@@ -304,7 +318,6 @@ class="btn w-100"
 </button>
 
 
-
 </div>
 
 
@@ -312,7 +325,6 @@ class="btn w-100"
 
 
 `
-
 
 
 });
