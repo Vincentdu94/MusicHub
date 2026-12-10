@@ -11,6 +11,8 @@ search:"",
 
 favorites:[],
 
+selectedAlbum:null,
+
 
 albums:[
 
@@ -21,7 +23,16 @@ title:"After Hours",
 artist:"The Weeknd",
 genre:"Pop",
 year:2020,
-image:"https://picsum.photos/400/400?1"
+image:"https://picsum.photos/400/400?1",
+
+description:"A dark and atmospheric album mixing pop and R&B influences.",
+
+tracks:[
+"Blinding Lights",
+"Save Your Tears",
+"After Hours"
+]
+
 },
 
 
@@ -31,7 +42,16 @@ title:"DAMN.",
 artist:"Kendrick Lamar",
 genre:"Rap",
 year:2017,
-image:"https://picsum.photos/400/400?2"
+image:"https://picsum.photos/400/400?2",
+
+description:"A powerful rap album with deep storytelling.",
+
+tracks:[
+"HUMBLE.",
+"DNA.",
+"LOVE."
+]
+
 },
 
 
@@ -41,27 +61,16 @@ title:"1989",
 artist:"Taylor Swift",
 genre:"Pop",
 year:2014,
-image:"https://picsum.photos/400/400?3"
-},
+image:"https://picsum.photos/400/400?3",
 
+description:"A famous pop album with many worldwide hits.",
 
-{
-id:4,
-title:"Future Nostalgia",
-artist:"Dua Lipa",
-genre:"Pop",
-year:2020,
-image:"https://picsum.photos/400/400?4"
-},
+tracks:[
+"Blank Space",
+"Style",
+"Wildest Dreams"
+]
 
-
-{
-id:5,
-title:"Astroworld",
-artist:"Travis Scott",
-genre:"Rap",
-year:2018,
-image:"https://picsum.photos/400/400?5"
 }
 
 
@@ -105,29 +114,11 @@ album.genre.toLowerCase().includes(text)
 });
 
 
-},
-
-
-
-artists(){
-
-
-return [
-
-...new Set(
-
-this.albums.map(album=>album.artist)
-
-)
-
-];
-
-
 }
 
 
-
 },
+
 
 
 
@@ -135,29 +126,16 @@ this.albums.map(album=>album.artist)
 methods:{
 
 
-countAlbums(artist){
+openAlbum(album){
 
 
-return this.albums.filter(
+this.selectedAlbum=album;
 
-album=>album.artist===artist
-
-).length;
-
-
-},
-
-
-
-searchArtist(artist){
-
-
-this.page="albums";
-
-this.search=artist;
+this.page="detail";
 
 
 },
+
 
 
 
@@ -171,6 +149,7 @@ if(!this.favorites.includes(album)){
 
 
 this.favorites.push(album);
+
 
 }
 
@@ -205,7 +184,9 @@ fav=>fav.id!==album.id
 
 
 
+
 app.component("album-card",{
+
 
 
 props:{
@@ -261,7 +242,6 @@ this.favorite
 
 
 
-
 template:`
 
 
@@ -275,23 +255,38 @@ template:`
 
 
 <h4>
+
 {{album.title}}
+
 </h4>
 
 
 <p class="artist">
+
 {{album.artist}}
+
 </p>
 
 
 <p>
+
 🎵 {{album.genre}}
+
 </p>
 
 
-<p>
-📅 {{album.year}}
-</p>
+<button
+
+class="btn btn-primary w-100 mb-2"
+
+@click="$emit('click')"
+
+>
+
+View details
+
+</button>
+
 
 
 <button
@@ -304,11 +299,10 @@ class="btn w-100"
 
 >
 
-
 {{favorite?"💔 Remove":"❤️ Favorite"}}
 
-
 </button>
+
 
 
 </div>
