@@ -9,11 +9,15 @@
 
 <title>MusicHub</title>
 
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
 
 <link rel="stylesheet" href="style.css">
 
+
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
 
 </head>
 
@@ -24,23 +28,19 @@
 <div id="app">
 
 
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-black">
+<nav class="navbar navbar-dark bg-black">
 
 <div class="container">
 
 
 <a class="navbar-brand fw-bold">
-
 🎵 MusicHub
-
 </a>
 
 
 <div class="text-white">
 
-❤️ Favorites ({{ favorites.length }})
+❤️ Favorites ({{favorites.length}})
 
 </div>
 
@@ -51,8 +51,6 @@
 
 
 
-
-<!-- HERO -->
 
 <section class="hero">
 
@@ -66,7 +64,7 @@ Discover Your Favorite Music
 
 
 <p>
-Search albums and create your favorite collection.
+Search albums and create your collection.
 </p>
 
 
@@ -78,9 +76,6 @@ Search albums and create your favorite collection.
 
 
 
-
-<!-- SEARCH -->
-
 <div class="container my-5">
 
 
@@ -91,8 +86,6 @@ Search albums and create your favorite collection.
 
 
 <input
-
-type="text"
 
 class="form-control form-control-lg"
 
@@ -113,11 +106,7 @@ v-model="search"
 
 
 
-
-<!-- ALBUMS -->
-
 <div class="row">
-
 
 
 <div
@@ -127,7 +116,6 @@ class="col-lg-4 col-md-6 mb-4"
 v-for="album in filteredAlbums"
 
 :key="album.id"
-
 
 
 >
@@ -145,8 +133,29 @@ v-for="album in filteredAlbums"
 </album-card>
 
 
+</div>
+
 
 </div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="app.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
 
 
 
