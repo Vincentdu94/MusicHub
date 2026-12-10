@@ -5,7 +5,7 @@ data(){
 return{
 
 
-page:"albums",
+page:"dashboard",
 
 search:"",
 
@@ -14,14 +14,13 @@ favorites:JSON.parse(localStorage.getItem("favorites")) || [],
 
 
 
-profile:{
+profile:JSON.parse(localStorage.getItem("profile")) || {
 
-name: localStorage.getItem("username") || "",
+name:"",
 
-avatar: localStorage.getItem("avatar") || "🎧"
+avatar:"🎧"
 
 },
-
 
 
 
@@ -67,7 +66,6 @@ image:"https://picsum.photos/400/400?3"
 
 
 
-
 computed:{
 
 
@@ -77,11 +75,8 @@ filteredAlbums(){
 let text=this.search.toLowerCase();
 
 
+return this.albums.filter(album=>
 
-return this.albums.filter(album=>{
-
-
-return (
 
 album.title.toLowerCase().includes(text)
 
@@ -89,18 +84,39 @@ album.title.toLowerCase().includes(text)
 
 album.artist.toLowerCase().includes(text)
 
-||
+);
 
-album.genre.toLowerCase().includes(text)
+
+},
+
+
+
+artists(){
+
+
+return [...new Set(this.albums.map(a=>a.artist))];
+
+
+},
+
+
+
+averageYear(){
+
+
+let total=this.albums.reduce(
+
+(sum,a)=>sum+a.year,
+
+0
 
 );
 
 
-});
+return Math.round(total/this.albums.length);
 
 
 }
-
 
 
 },
@@ -117,34 +133,21 @@ saveProfile(){
 
 localStorage.setItem(
 
-"username",
+"profile",
 
-this.profile.name
-
-);
-
-
-
-localStorage.setItem(
-
-"avatar",
-
-this.profile.avatar
+JSON.stringify(this.profile)
 
 );
 
 
-
-alert("Profile saved !");
+alert("Profile saved");
 
 
 },
 
 
 
-
 handleFavorite(album,status){
-
 
 
 if(status){
@@ -187,13 +190,12 @@ JSON.stringify(this.favorites)
 }
 
 
-
 }
 
 
 
-
 });
+
 
 
 
@@ -205,28 +207,20 @@ app.component("album-card",{
 
 props:{
 
-
 album:Object
 
-
 },
-
 
 
 data(){
 
 return{
 
-
 favorite:false
-
 
 }
 
-
 },
-
-
 
 
 methods:{
@@ -236,7 +230,6 @@ toggleFavorite(){
 
 
 this.favorite=!this.favorite;
-
 
 
 this.$emit(
@@ -254,7 +247,6 @@ this.favorite
 
 
 },
-
 
 
 
@@ -285,11 +277,8 @@ template:`
 
 
 <p>
-
 🎵 {{album.genre}}
-
 </p>
-
 
 
 <button
@@ -316,7 +305,6 @@ class="btn btn-success w-100"
 
 
 });
-
 
 
 
