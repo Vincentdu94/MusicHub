@@ -20,6 +20,7 @@ const app = Vue.createApp({
                     image:"https://picsum.photos/400/400?1"
                 },
 
+
                 {
                     id:2,
                     title:"DAMN.",
@@ -29,6 +30,7 @@ const app = Vue.createApp({
                     image:"https://picsum.photos/400/400?2"
                 },
 
+
                 {
                     id:3,
                     title:"1989",
@@ -37,6 +39,7 @@ const app = Vue.createApp({
                     year:2014,
                     image:"https://picsum.photos/400/400?3"
                 },
+
 
                 {
                     id:4,
@@ -54,20 +57,21 @@ const app = Vue.createApp({
     },
 
 
+
     computed:{
 
 
         filteredAlbums(){
 
 
-            let searchText = this.search.trim().toLowerCase();
-
-
-            if(searchText === ""){
+            if(this.search.trim() === ""){
 
                 return this.albums;
 
             }
+
+
+            let text = this.search.toLowerCase();
 
 
 
@@ -76,15 +80,15 @@ const app = Vue.createApp({
 
                 return (
 
-                    album.title.toLowerCase().includes(searchText)
+                    album.title.toLowerCase().includes(text)
 
                     ||
 
-                    album.artist.toLowerCase().includes(searchText)
+                    album.artist.toLowerCase().includes(text)
 
                     ||
 
-                    album.genre.toLowerCase().includes(searchText)
+                    album.genre.toLowerCase().includes(text)
 
                 );
 
@@ -98,6 +102,7 @@ const app = Vue.createApp({
     },
 
 
+
     methods:{
 
 
@@ -107,17 +112,10 @@ const app = Vue.createApp({
             if(status){
 
 
-                if(!this.favorites.some(fav => fav.id === album.id)){
-
-
-                    this.favorites.push(album);
-
-
-                }
+                this.favorites.push(album);
 
 
             }
-
 
             else{
 
@@ -138,7 +136,6 @@ const app = Vue.createApp({
     }
 
 
-
 });
 
 
@@ -148,6 +145,7 @@ const app = Vue.createApp({
 app.component("album-card",{
 
 
+
     props:{
 
 
@@ -155,6 +153,7 @@ app.component("album-card",{
 
 
     },
+
 
 
     data(){
@@ -172,6 +171,7 @@ app.component("album-card",{
     },
 
 
+
     methods:{
 
 
@@ -179,6 +179,7 @@ app.component("album-card",{
 
 
             this.favorite = !this.favorite;
+
 
 
             this.$emit(
@@ -198,6 +199,7 @@ app.component("album-card",{
     },
 
 
+
     template:`
 
 
@@ -210,35 +212,35 @@ app.component("album-card",{
         <div class="card-body">
 
 
-            <h4>{{album.title}}</h4>
+            <h4>
+                {{ album.title }}
+            </h4>
 
 
             <p class="artist">
-                {{album.artist}}
+                {{ album.artist }}
             </p>
 
 
             <p>
-                🎵 {{album.genre}}
+                🎵 {{ album.genre }}
             </p>
 
 
             <p>
-                📅 {{album.year}}
+                📅 {{ album.year }}
             </p>
 
 
             <button
 
-            class="btn w-100"
-
-            :class="favorite ? 'btn-danger':'btn-success'"
+            class="btn btn-success w-100"
 
             @click="toggleFavorite"
 
             >
 
-            {{favorite ? "💔 Remove Favorite":"❤️ Favorite"}}
+                {{ favorite ? "💔 Remove" : "❤️ Favorite" }}
 
             </button>
 
@@ -252,7 +254,9 @@ app.component("album-card",{
     `
 
 
+
 });
+
 
 
 
