@@ -73,15 +73,33 @@ const app = Vue.createApp({
 
         filteredAlbums() {
 
-            return this.albums.filter(album =>
+            if (this.search.trim() === "") {
 
-                album.title.toLowerCase().includes(this.search.toLowerCase()) ||
+                return this.albums;
 
-                album.artist.toLowerCase().includes(this.search.toLowerCase()) ||
+            }
 
-                album.genre.toLowerCase().includes(this.search.toLowerCase())
 
-            )
+            return this.albums.filter(album => {
+
+                return (
+
+                    album.title.toLowerCase()
+                    .includes(this.search.toLowerCase())
+
+                    ||
+
+                    album.artist.toLowerCase()
+                    .includes(this.search.toLowerCase())
+
+                    ||
+
+                    album.genre.toLowerCase()
+                    .includes(this.search.toLowerCase())
+
+                );
+
+            });
 
         }
 
@@ -116,7 +134,9 @@ const app = Vue.createApp({
 
                 this.addFavorite(album);
 
-            } else {
+            }
+
+            else {
 
                 this.removeFavorite(album);
 
@@ -144,7 +164,7 @@ app.component("album-card", {
 
         return {
 
-            favorite: false
+            favorite:false
 
         }
 
@@ -169,13 +189,12 @@ app.component("album-card", {
     },
 
 
-    template: `
+    template:`
 
     <div class="card album-card shadow">
 
-
         <img 
-        :src="album.image" 
+        :src="album.image"
         class="card-img-top"
         :alt="album.title">
 
@@ -207,19 +226,18 @@ app.component("album-card", {
 
             class="btn w-100"
 
-            :class="favorite ? 'btn-danger' : 'btn-success'"
+            :class="favorite ? 'btn-danger':'btn-success'"
 
             @click="toggleFavorite">
 
 
-                {{ favorite ? "💔 Remove Favorite" : "❤️ Add Favorite" }}
+            {{favorite ? "💔 Remove Favorite":"❤️ Add Favorite"}}
 
 
             </button>
 
 
         </div>
-
 
     </div>
 
