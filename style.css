@@ -1,98 +1,259 @@
-body{
+body {
 
-background:#121212;
+    background:#121212;
 
-font-family:Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 
-color:white;
-
-}
-
-.hero{
-
-padding:90px;
-
-background:linear-gradient(135deg,#1db954,#191414);
+    color:white;
 
 }
 
-.hero h1{
 
-font-size:55px;
+/* NAVBAR */
 
-font-weight:bold;
+.navbar {
 
-}
-
-.hero p{
-
-font-size:22px;
-
-margin-top:15px;
+    padding:20px;
 
 }
 
-.album-card{
 
-background:#1e1e1e;
 
-color:white;
+/* HERO */
 
-border:none;
+.hero {
 
-border-radius:15px;
 
-transition:.35s;
+    background:linear-gradient(
+        135deg,
+        #1db954,
+        #191414
+    );
 
-overflow:hidden;
 
-}
+    padding:90px 20px;
 
-.album-card:hover{
-
-transform:translateY(-10px);
-
-box-shadow:0 20px 40px rgba(0,0,0,.5);
 
 }
 
-.album-card img{
 
-height:320px;
 
-object-fit:cover;
+.hero h1 {
 
-}
 
-.artist{
+    font-size:55px;
 
-color:#1db954;
+    font-weight:bold;
 
-font-weight:bold;
 
 }
 
-.form-control{
 
-border-radius:40px;
 
-padding:15px;
+.hero p {
 
-}
 
-.btn-success{
-
-background:#1db954;
-
-border:none;
-
-font-weight:bold;
+    font-size:22px;
 
 }
 
-.btn-success:hover{
 
-background:#17a74a;
+
+/* SEARCH */
+
+
+.form-control {
+
+
+    background:#222;
+
+    border:none;
+
+    color:white;
+
+}
+
+
+
+.form-control::placeholder {
+
+
+    color:#aaa;
+
+
+}
+
+
+
+.form-control:focus {
+
+
+    background:#222;
+
+    color:white;
+
+    box-shadow:0 0 10px #1db954;
+
+
+}
+
+
+
+
+/* ALBUM CARD */
+
+
+.album-card {
+
+
+    background:#1e1e1e;
+
+    color:white;
+
+    border:none;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:0.3s;
+
+
+}
+
+
+
+.album-card:hover {
+
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.5);
+
+
+}
+
+
+
+.album-card img {
+
+
+    height:320px;
+
+    object-fit:cover;
+
+
+}
+
+
+
+.album-card h4 {
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+.artist {
+
+
+    color:#1db954;
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+/* BUTTONS */
+
+
+.btn-success {
+
+
+    background:#1db954;
+
+    border:none;
+
+    font-weight:bold;
+
+
+}
+
+
+
+.btn-success:hover {
+
+
+    background:#17a74a;
+
+
+}
+
+
+
+.btn-danger {
+
+
+    background:#e63946;
+
+    border:none;
+
+    font-weight:bold;
+
+
+}
+
+
+
+.btn-danger:hover {
+
+
+    background:#c1121f;
+
+
+}
+
+
+
+/* MOBILE */
+
+
+@media(max-width:768px){
+
+
+.hero h1 {
+
+
+    font-size:35px;
+
+
+}
+
+
+.hero p {
+
+
+    font-size:18px;
+
+
+}
+
+
+.album-card img {
+
+
+    height:250px;
+
+
+}
+
 
 }
 
