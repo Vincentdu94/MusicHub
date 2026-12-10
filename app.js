@@ -5,76 +5,48 @@ data(){
 return{
 
 
-page:"artists",
+page:"login",
 
-search:"",
+
+
+users:JSON.parse(localStorage.getItem("users")) || [],
+
+
+
+currentUser:JSON.parse(localStorage.getItem("currentUser")) || null,
+
+
+
+
+
+login:{
+
+email:"",
+
+password:""
+
+},
+
+
+
+
+register:{
+
+name:"",
+
+email:"",
+
+password:""
+
+},
+
+
+
+
 
 
 favorites:JSON.parse(localStorage.getItem("favorites")) || [],
 
-
-
-profile:JSON.parse(localStorage.getItem("profile")) || {
-
-name:"",
-
-avatar:"🎧"
-
-},
-
-
-
-selectedArtist:null,
-
-
-
-artists:[
-
-
-{
-name:"The Weeknd",
-
-image:"https://picsum.photos/500/500?10",
-
-bio:"The Weeknd is a Canadian artist known for his unique mix of pop, R&B and atmospheric sounds."
-
-},
-
-
-
-{
-name:"Kendrick Lamar",
-
-image:"https://picsum.photos/500/500?11",
-
-bio:"Kendrick Lamar is a famous rapper known for his storytelling and powerful lyrics."
-
-},
-
-
-
-{
-name:"Taylor Swift",
-
-image:"https://picsum.photos/500/500?12",
-
-bio:"Taylor Swift is a worldwide pop artist known for her songwriting and successful albums."
-
-},
-
-
-
-{
-name:"Travis Scott",
-
-image:"https://picsum.photos/500/500?13",
-
-bio:"Travis Scott is a rapper known for his energetic performances and unique style."
-
-}
-
-
-],
 
 
 
@@ -89,9 +61,9 @@ title:"After Hours",
 
 artist:"The Weeknd",
 
-year:2020,
-
 genre:"Pop",
+
+year:2020,
 
 image:"https://picsum.photos/400/400?1"
 
@@ -106,9 +78,9 @@ title:"DAMN.",
 
 artist:"Kendrick Lamar",
 
-year:2017,
-
 genre:"Rap",
+
+year:2017,
 
 image:"https://picsum.photos/400/400?2"
 
@@ -123,71 +95,24 @@ title:"1989",
 
 artist:"Taylor Swift",
 
-year:2014,
-
 genre:"Pop",
+
+year:2014,
 
 image:"https://picsum.photos/400/400?3"
 
-},
-
-
-
-{
-id:4,
-
-title:"Astroworld",
-
-artist:"Travis Scott",
-
-year:2018,
-
-genre:"Rap",
-
-image:"https://picsum.photos/400/400?4"
-
 }
-
 
 
 ]
 
 
+
+
 }
 
 },
 
-
-
-
-
-
-computed:{
-
-
-
-artistAlbums(){
-
-
-if(!this.selectedArtist){
-
-return [];
-
-}
-
-
-return this.albums.filter(
-
-album => album.artist === this.selectedArtist.name
-
-);
-
-
-}
-
-
-
-},
 
 
 
@@ -197,13 +122,113 @@ methods:{
 
 
 
-openArtist(artist){
+registerUser(){
 
 
-this.selectedArtist = artist;
+
+if(
+
+!this.register.name ||
+
+!this.register.email ||
+
+!this.register.password
+
+){
+
+alert("Please fill all fields");
+
+return;
+
+}
 
 
-this.page="artistDetail";
+
+
+
+let exists=this.users.find(
+
+u=>u.email===this.register.email
+
+);
+
+
+
+if(exists){
+
+
+alert("Account already exists");
+
+
+return;
+
+
+}
+
+
+
+
+let newUser={
+
+
+name:this.register.name,
+
+
+email:this.register.email,
+
+
+password:this.register.password,
+
+
+favorites:[]
+
+};
+
+
+
+
+
+this.users.push(newUser);
+
+
+
+
+
+localStorage.setItem(
+
+"users",
+
+JSON.stringify(this.users)
+
+);
+
+
+
+
+
+alert("Account created !");
+
+
+
+
+
+this.page="login";
+
+
+
+
+
+this.register={
+
+name:"",
+
+email:"",
+
+password:""
+
+};
+
+
 
 
 },
@@ -211,16 +236,69 @@ this.page="artistDetail";
 
 
 
-saveProfile(){
+
+
+loginUser(){
+
+
+
+let user=this.users.find(
+
+
+u=>
+
+
+u.email===this.login.email
+
+&&
+
+u.password===this.login.password
+
+
+
+);
+
+
+
+
+
+if(!user){
+
+
+alert("Wrong email or password");
+
+
+return;
+
+
+}
+
+
+
+
+
+this.currentUser=user;
+
+
+
 
 
 localStorage.setItem(
 
-"profile",
+"currentUser",
 
-JSON.stringify(this.profile)
+JSON.stringify(user)
 
 );
+
+
+
+
+
+this.page="home";
+
+
+
 
 
 },
@@ -228,60 +306,44 @@ JSON.stringify(this.profile)
 
 
 
-handleFavorite(album,status){
 
 
 
-if(status){
+
+logout(){
 
 
-if(!this.favorites.some(f=>f.id===album.id)){
+
+this.currentUser=null;
 
 
-this.favorites.push(album);
 
+localStorage.removeItem(
 
-}
-
-
-}
-
-else{
-
-
-this.favorites=this.favorites.filter(
-
-f=>f.id!==album.id
+"currentUser"
 
 );
 
 
-}
+
+this.page="login";
 
 
 
-localStorage.setItem(
-
-"favorites",
-
-JSON.stringify(this.favorites)
-
-);
+},
 
 
-}
 
 
 
 
 }
+
 
 
 
 
 });
-
-
 
 
 
