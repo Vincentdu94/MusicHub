@@ -1,17 +1,16 @@
-body {
+body{
 
     background:#121212;
 
-    font-family: Arial, Helvetica, sans-serif;
-
     color:white;
+
+    font-family:Arial, sans-serif;
 
 }
 
 
-/* NAVBAR */
 
-.navbar {
+.navbar{
 
     padding:20px;
 
@@ -19,9 +18,7 @@ body {
 
 
 
-/* HERO */
-
-.hero {
+.hero{
 
 
     background:linear-gradient(
@@ -31,38 +28,24 @@ body {
     );
 
 
-    padding:90px 20px;
+    padding:80px 20px;
 
 
 }
 
 
 
-.hero h1 {
+.hero h1{
 
-
-    font-size:55px;
+    font-size:50px;
 
     font-weight:bold;
 
-
 }
 
 
 
-.hero p {
-
-
-    font-size:22px;
-
-}
-
-
-
-/* SEARCH */
-
-
-.form-control {
+.form-control{
 
 
     background:#222;
@@ -71,11 +54,12 @@ body {
 
     color:white;
 
+
 }
 
 
 
-.form-control::placeholder {
+.form-control::placeholder{
 
 
     color:#aaa;
@@ -85,25 +69,7 @@ body {
 
 
 
-.form-control:focus {
-
-
-    background:#222;
-
-    color:white;
-
-    box-shadow:0 0 10px #1db954;
-
-
-}
-
-
-
-
-/* ALBUM CARD */
-
-
-.album-card {
+.album-card{
 
 
     background:#1e1e1e;
@@ -116,30 +82,29 @@ body {
 
     overflow:hidden;
 
-    transition:0.3s;
+    transition:.3s;
 
 
 }
 
 
 
-.album-card:hover {
+.album-card:hover{
 
 
     transform:translateY(-10px);
 
-    box-shadow:
-    0 20px 40px rgba(0,0,0,0.5);
-
 
 }
 
 
 
-.album-card img {
+.album-card img{
 
 
-    height:320px;
+    height:300px;
+
+    width:100%;
 
     object-fit:cover;
 
@@ -148,17 +113,7 @@ body {
 
 
 
-.album-card h4 {
-
-
-    font-weight:bold;
-
-
-}
-
-
-
-.artist {
+.artist{
 
 
     color:#1db954;
@@ -170,89 +125,24 @@ body {
 
 
 
-
-/* BUTTONS */
-
-
-.btn-success {
+.btn-success{
 
 
     background:#1db954;
 
     border:none;
 
-    font-weight:bold;
-
 
 }
 
 
 
-.btn-success:hover {
-
-
-    background:#17a74a;
-
-
-}
-
-
-
-.btn-danger {
+.btn-danger{
 
 
     background:#e63946;
 
     border:none;
-
-    font-weight:bold;
-
-
-}
-
-
-
-.btn-danger:hover {
-
-
-    background:#c1121f;
-
-
-}
-
-
-
-/* MOBILE */
-
-
-@media(max-width:768px){
-
-
-.hero h1 {
-
-
-    font-size:35px;
-
-
-}
-
-
-.hero p {
-
-
-    font-size:18px;
-
-
-}
-
-
-.album-card img {
-
-
-    height:250px;
-
-
-}
 
 
 }
