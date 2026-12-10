@@ -9,14 +9,9 @@
 
 <title>MusicHub</title>
 
-
-<link 
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
-rel="stylesheet">
-
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
-
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
@@ -30,7 +25,6 @@ rel="stylesheet">
 
 
 <nav class="navbar navbar-dark bg-black">
-
 
 <div class="container">
 
@@ -52,14 +46,12 @@ Albums
 </button>
 
 
-
 <button
 class="btn btn-outline-success me-2"
 @click="page='artists'"
 >
 Artists
 </button>
-
 
 
 <button
@@ -70,12 +62,11 @@ class="btn btn-outline-warning me-2"
 </button>
 
 
-
 <button
 class="btn btn-outline-info"
 @click="page='profile'"
 >
-👤 Profile
+👤 {{profile.name || "Profile"}}
 </button>
 
 
@@ -84,16 +75,13 @@ class="btn btn-outline-info"
 
 </div>
 
-
 </nav>
 
 
 
 
 
-
-<!-- PROFILE BUTTON AREA -->
-
+<!-- PROFILE -->
 
 <div
 v-if="page==='profile'"
@@ -118,11 +106,13 @@ class="container my-5"
 
 <input
 
+type="text"
+
 class="form-control mb-3"
 
-v-model="profile.name"
+placeholder="Enter your name"
 
-placeholder="Your username"
+v-model="profile.name"
 
 >
 
@@ -137,25 +127,15 @@ v-model="profile.avatar"
 >
 
 
-<option>
-🎧
-</option>
+<option>🎧</option>
 
-<option>
-🎤
-</option>
+<option>🎤</option>
 
-<option>
-🎸
-</option>
+<option>🎸</option>
 
-<option>
-🔥
-</option>
+<option>🔥</option>
 
-<option>
-⭐
-</option>
+<option>⭐</option>
 
 
 </select>
@@ -176,11 +156,11 @@ Save profile
 </button>
 
 
-
 </div>
 
 
 </div>
+
 
 
 
@@ -188,7 +168,6 @@ Save profile
 
 
 <!-- ALBUMS -->
-
 
 <div
 
@@ -257,7 +236,6 @@ v-for="album in filteredAlbums"
 
 <!-- FAVORITES -->
 
-
 <div
 
 v-if="page==='favorites'"
@@ -272,13 +250,12 @@ class="container my-5"
 </h2>
 
 
-
 <div class="row">
 
 
 <div
 
-class="col-lg-4 mb-4"
+class="col-lg-4 col-md-6 mb-4"
 
 v-for="album in favorites"
 
@@ -305,6 +282,8 @@ v-for="album in favorites"
 
 
 </div>
+
+
 
 
 
