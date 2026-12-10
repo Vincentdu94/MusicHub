@@ -78,7 +78,7 @@ computed:{
 filteredAlbums(){
 
 
-let search = this.search.toLowerCase();
+let text=this.search.toLowerCase();
 
 
 return this.albums.filter(album=>{
@@ -86,15 +86,15 @@ return this.albums.filter(album=>{
 
 return (
 
-album.title.toLowerCase().includes(search)
+album.title.toLowerCase().includes(text)
 
 ||
 
-album.artist.toLowerCase().includes(search)
+album.artist.toLowerCase().includes(text)
 
 ||
 
-album.genre.toLowerCase().includes(search)
+album.genre.toLowerCase().includes(text)
 
 
 );
@@ -110,6 +110,7 @@ album.genre.toLowerCase().includes(search)
 
 
 
+
 methods:{
 
 
@@ -119,11 +120,16 @@ handleFavorite(album,status){
 if(status){
 
 
+if(!this.favorites.some(f=>f.id===album.id)){
+
+
 this.favorites.push(album);
 
 
 }
 
+
+}
 
 else{
 
@@ -151,16 +157,21 @@ fav=>fav.id!==album.id
 
 
 
+
+
 app.component("album-card",{
 
 
 props:{
 
 
-album:Object
+album:Object,
+
+favorites:Array
 
 
 },
+
 
 
 
@@ -177,6 +188,7 @@ favorite:false
 
 
 },
+
 
 
 
@@ -207,6 +219,7 @@ this.favorite
 
 
 
+
 template:`
 
 
@@ -214,6 +227,7 @@ template:`
 
 
 <img :src="album.image">
+
 
 
 <div class="card-body">
@@ -226,11 +240,13 @@ template:`
 </h4>
 
 
+
 <p class="artist">
 
 {{album.artist}}
 
 </p>
+
 
 
 <p>
@@ -240,6 +256,7 @@ template:`
 </p>
 
 
+
 <p>
 
 📅 {{album.year}}
@@ -247,19 +264,24 @@ template:`
 </p>
 
 
+
 <button
 
-class="btn btn-success w-100"
+class="btn w-100"
+
+:class="favorite ? 'btn-danger':'btn-success'"
 
 @click="toggleFavorite"
+
 
 >
 
 
-{{favorite ? "💔 Remove Favorite":"❤️ Favorite"}}
+{{favorite ? "💔 Remove":"❤️ Add Favorite"}}
 
 
 </button>
+
 
 
 </div>
@@ -271,7 +293,9 @@ class="btn btn-success w-100"
 `
 
 
+
 });
+
 
 
 
