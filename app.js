@@ -14,13 +14,14 @@ favorites:JSON.parse(localStorage.getItem("favorites")) || [],
 
 
 
-profile:JSON.parse(localStorage.getItem("profile")) || {
+profile:{
 
-name:"Guest",
+name: localStorage.getItem("username") || "",
 
-avatar:"🎧"
+avatar: localStorage.getItem("avatar") || "🎧"
 
 },
+
 
 
 
@@ -76,8 +77,11 @@ filteredAlbums(){
 let text=this.search.toLowerCase();
 
 
-return this.albums.filter(album=>
 
+return this.albums.filter(album=>{
+
+
+return (
 
 album.title.toLowerCase().includes(text)
 
@@ -89,8 +93,10 @@ album.artist.toLowerCase().includes(text)
 
 album.genre.toLowerCase().includes(text)
 
-
 );
+
+
+});
 
 
 }
@@ -105,22 +111,35 @@ album.genre.toLowerCase().includes(text)
 methods:{
 
 
+
 saveProfile(){
 
 
 localStorage.setItem(
 
-"profile",
+"username",
 
-JSON.stringify(this.profile)
+this.profile.name
 
 );
+
+
+
+localStorage.setItem(
+
+"avatar",
+
+this.profile.avatar
+
+);
+
 
 
 alert("Profile saved !");
 
 
 },
+
 
 
 
@@ -209,6 +228,7 @@ favorite:false
 
 
 
+
 methods:{
 
 
@@ -216,6 +236,7 @@ toggleFavorite(){
 
 
 this.favorite=!this.favorite;
+
 
 
 this.$emit(
@@ -239,6 +260,7 @@ this.favorite
 
 template:`
 
+
 <div class="card album-card">
 
 
@@ -249,18 +271,25 @@ template:`
 
 
 <h4>
+
 {{album.title}}
+
 </h4>
 
 
 <p class="artist">
+
 {{album.artist}}
+
 </p>
 
 
 <p>
+
 🎵 {{album.genre}}
+
 </p>
+
 
 
 <button
@@ -283,6 +312,8 @@ class="btn btn-success w-100"
 
 
 `
+
+
 
 });
 
