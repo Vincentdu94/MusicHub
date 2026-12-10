@@ -1,117 +1,239 @@
-<!DOCTYPE html>
-<html lang="en">
+const app = Vue.createApp({
 
-<head>
+    data() {
 
-    <meta charset="UTF-8">
+        return {
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            search: "",
 
-    <title>MusicHub</title>
-
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+            favorites: [],
 
 
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+            albums: [
+
+                {
+                    id:1,
+                    title:"After Hours",
+                    artist:"The Weeknd",
+                    genre:"Pop",
+                    year:2020,
+                    image:"https://picsum.photos/400/400?1"
+                },
+
+                {
+                    id:2,
+                    title:"DAMN.",
+                    artist:"Kendrick Lamar",
+                    genre:"Rap",
+                    year:2017,
+                    image:"https://picsum.photos/400/400?2"
+                },
+
+                {
+                    id:3,
+                    title:"1989",
+                    artist:"Taylor Swift",
+                    genre:"Pop",
+                    year:2014,
+                    image:"https://picsum.photos/400/400?3"
+                },
+
+                {
+                    id:4,
+                    title:"Future Nostalgia",
+                    artist:"Dua Lipa",
+                    genre:"Pop",
+                    year:2020,
+                    image:"https://picsum.photos/400/400?4"
+                }
+
+            ]
+
+        }
+
+    },
 
 
-</head>
+    computed:{
 
 
-<body>
+        filteredAlbums(){
 
 
-<div id="app">
+            return this.albums.filter(album => {
 
 
-    <nav class="navbar navbar-dark bg-black">
-
-        <div class="container">
-
-            <span class="navbar-brand fw-bold">
-                🎵 MusicHub
-            </span>
+                let text = this.search.toLowerCase();
 
 
-            <span class="text-white">
-                ❤️ Favorites ({{ favorites.length }})
-            </span>
+                return (
 
-        </div>
+                    album.title.toLowerCase().includes(text)
 
-    </nav>
+                    ||
 
+                    album.artist.toLowerCase().includes(text)
 
+                    ||
 
+                    album.genre.toLowerCase().includes(text)
 
-    <section class="hero">
-
-        <div class="container text-center">
-
-            <h1>
-                Discover Your Favorite Music
-            </h1>
+                );
 
 
-            <p>
-                Search albums and create your collection.
+            });
+
+
+        }
+
+
+    },
+
+
+    methods:{
+
+
+        handleFavorite(album,status){
+
+
+            if(status){
+
+
+                if(!this.favorites.includes(album)){
+
+
+                    this.favorites.push(album);
+
+
+                }
+
+
+            }
+
+
+            else{
+
+
+                this.favorites = this.favorites.filter(
+
+                    fav => fav.id !== album.id
+
+                );
+
+
+            }
+
+
+        }
+
+
+    }
+
+
+
+});
+
+
+
+
+
+app.component("album-card",{
+
+
+
+    props:{
+
+
+        album:Object
+
+
+    },
+
+
+
+    data(){
+
+
+        return{
+
+
+            favorite:false
+
+
+        }
+
+
+    },
+
+
+
+    methods:{
+
+
+        toggleFavorite(){
+
+
+            this.favorite = !this.favorite;
+
+
+            this.$emit(
+
+                "favorite-change",
+
+                this.album,
+
+                this.favorite
+
+            );
+
+
+        }
+
+
+    },
+
+
+
+    template:`
+
+
+    <div class="card album-card">
+
+
+        <img :src="album.image">
+
+
+        <div class="card-body">
+
+
+            <h4>{{album.title}}</h4>
+
+
+            <p class="artist">
+                {{album.artist}}
             </p>
 
 
-        </div>
-
-    </section>
-
-
+            <p>
+                {{album.genre}} - {{album.year}}
+            </p>
 
 
-    <div class="container my-5">
+            <button
 
+            class="btn w-100"
 
-        <input
+            :class="favorite ? 'btn-danger':'btn-success'"
 
-        class="form-control form-control-lg mb-5"
-
-        placeholder="🔍 Search..."
-
-        v-model="search"
-
-
-        >
-
-
-
-
-        <div class="row">
-
-
-            <div
-
-            class="col-lg-4 col-md-6 mb-4"
-
-            v-for="album in filteredAlbums"
-
-            :key="album.id"
+            @click="toggleFavorite"
 
 
             >
 
-
-                <album-card
-
-                :album="album"
-
-                @favorite-change="handleFavorite"
-
-                >
-
-                </album-card>
+            {{favorite ? "💔 Remove":"❤️ Favorite"}}
 
 
-            </div>
+            </button>
 
 
         </div>
@@ -120,17 +242,15 @@
     </div>
 
 
-
-</div>
-
+    `
 
 
-<script src="app.js"></script>
+
+});
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 
-</body>
+app.mount("#app");
 
 </html>
