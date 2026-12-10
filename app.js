@@ -1369,12 +1369,10 @@ this.page="artistDetail";
 handleFavorite(album){
 
 
-
 if(!this.currentUser){
 
 
-
-alert("Connecte toi d'abord");
+alert("Connecte-toi pour ajouter un favori");
 
 
 return;
@@ -1384,12 +1382,7 @@ return;
 
 
 
-
-
-
-
 if(!this.currentUser.favorites){
-
 
 
 this.currentUser.favorites=[];
@@ -1402,13 +1395,10 @@ this.currentUser.favorites=[];
 
 
 
-
 let index=this.currentUser.favorites.findIndex(
 
 
-
-a=>a.id===album.id
-
+fav=>fav.id===album.id
 
 
 );
@@ -1418,10 +1408,10 @@ a=>a.id===album.id
 
 
 
+if(index!==-1){
 
-if(index>=0){
 
-
+// retirer des favoris
 
 this.currentUser.favorites.splice(index,1);
 
@@ -1432,8 +1422,26 @@ this.currentUser.favorites.splice(index,1);
 else{
 
 
+// ajouter aux favoris
 
-this.currentUser.favorites.push(album);
+
+this.currentUser.favorites.push({
+
+
+id:album.id,
+
+title:album.title,
+
+artist:album.artist,
+
+image:album.image,
+
+genre:album.genre,
+
+tracks:album.tracks
+
+
+});
 
 
 
@@ -1444,11 +1452,16 @@ this.currentUser.favorites.push(album);
 
 
 
+
+this.favorites=this.currentUser.favorites;
+
+
+
 this.saveUser();
 
 
 
-},
+}
 
 
 
