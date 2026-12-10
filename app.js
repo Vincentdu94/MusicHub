@@ -65,8 +65,8 @@ const app = Vue.createApp({
             ]
 
         }
-
     },
+
 
     computed: {
 
@@ -82,9 +82,35 @@ const app = Vue.createApp({
 
         }
 
+    },
+
+
+    methods: {
+
+        addFavorite(album) {
+
+            if (!this.favorites.includes(album)) {
+
+                this.favorites.push(album)
+
+            }
+
+        },
+
+
+        removeFavorite(album) {
+
+            this.favorites = this.favorites.filter(
+                fav => fav.id !== album.id
+            )
+
+        }
+
     }
 
 })
+
+
 
 app.component("album-card", {
 
@@ -92,36 +118,92 @@ app.component("album-card", {
         album: Object
     },
 
+
+    data() {
+
+        return {
+
+            favorite: false
+
+        }
+
+    },
+
+
+    methods: {
+
+        toggleFavorite() {
+
+            this.favorite = !this.favorite
+
+            this.$emit(
+                "favorite-change",
+                this.album,
+                this.favorite
+            )
+
+        }
+
+    },
+
+
     template: `
 
     <div class="card album-card shadow">
 
-        <img :src="album.image" class="card-img-top">
+
+        <img 
+        :src="album.image" 
+        class="card-img-top">
+
 
         <div class="card-body">
 
+
             <h4>{{ album.title }}</h4>
 
-            <p class="artist">{{ album.artist }}</p>
+
+            <p class="artist">
+                {{ album.artist }}
+            </p>
+
 
             <span class="badge bg-success">
                 {{ album.genre }}
             </span>
 
+
             <p class="mt-3">
                 Released : {{ album.year }}
             </p>
 
-            <button class="btn btn-success w-100">
-                ▶ Listen Now
+
+            <button
+
+            class="btn w-100"
+
+            :class="favorite ? 'btn-danger' : 'btn-success'"
+
+            @click="toggleFavorite">
+
+
+            {{ favorite ? "💔 Remove Favorite" : "❤️ Add Favorite" }}
+
+
             </button>
 
+
         </div>
+
 
     </div>
 
     `
 
 })
+
+
+
+app.mount("#app")
 
 app.mount("#app")
