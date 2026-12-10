@@ -9,9 +9,19 @@ page:"albums",
 
 search:"",
 
+
 favorites:JSON.parse(localStorage.getItem("favorites")) || [],
 
-selectedAlbum:null,
+
+
+profile:JSON.parse(localStorage.getItem("profile")) || {
+
+name:"Guest",
+
+avatar:"🎧"
+
+},
+
 
 
 albums:[
@@ -23,13 +33,7 @@ title:"After Hours",
 artist:"The Weeknd",
 genre:"Pop",
 year:2020,
-image:"https://picsum.photos/400/400?1",
-description:"Dark pop album with a cinematic atmosphere.",
-tracks:[
-"Blinding Lights",
-"Save Your Tears",
-"After Hours"
-]
+image:"https://picsum.photos/400/400?1"
 },
 
 
@@ -39,13 +43,7 @@ title:"DAMN.",
 artist:"Kendrick Lamar",
 genre:"Rap",
 year:2017,
-image:"https://picsum.photos/400/400?2",
-description:"A powerful rap album with deep lyrics.",
-tracks:[
-"HUMBLE.",
-"DNA.",
-"LOVE."
-]
+image:"https://picsum.photos/400/400?2"
 },
 
 
@@ -55,13 +53,7 @@ title:"1989",
 artist:"Taylor Swift",
 genre:"Pop",
 year:2014,
-image:"https://picsum.photos/400/400?3",
-description:"A successful pop album.",
-tracks:[
-"Blank Space",
-"Style",
-"Wildest Dreams"
-]
+image:"https://picsum.photos/400/400?3"
 }
 
 
@@ -71,6 +63,7 @@ tracks:[
 }
 
 },
+
 
 
 
@@ -100,17 +93,8 @@ album.genre.toLowerCase().includes(text)
 );
 
 
-},
-
-
-
-artists(){
-
-
-return [...new Set(this.albums.map(a=>a.artist))];
-
-
 }
+
 
 
 },
@@ -121,31 +105,20 @@ return [...new Set(this.albums.map(a=>a.artist))];
 methods:{
 
 
-openAlbum(album){
-
-this.selectedAlbum=album;
-
-this.page="detail";
-
-},
+saveProfile(){
 
 
+localStorage.setItem(
 
-countAlbums(artist){
+"profile",
 
-return this.albums.filter(
-a=>a.artist===artist
-).length;
+JSON.stringify(this.profile)
 
-},
-
+);
 
 
-searchArtist(artist){
+alert("Profile saved !");
 
-this.page="albums";
-
-this.search=artist;
 
 },
 
@@ -154,12 +127,15 @@ this.search=artist;
 handleFavorite(album,status){
 
 
+
 if(status){
 
 
 if(!this.favorites.some(f=>f.id===album.id)){
 
+
 this.favorites.push(album);
+
 
 }
 
@@ -179,6 +155,7 @@ f=>f.id!==album.id
 }
 
 
+
 localStorage.setItem(
 
 "favorites",
@@ -196,8 +173,8 @@ JSON.stringify(this.favorites)
 
 
 
-});
 
+});
 
 
 
@@ -209,7 +186,9 @@ app.component("album-card",{
 
 props:{
 
+
 album:Object
+
 
 },
 
@@ -219,17 +198,12 @@ data(){
 
 return{
 
+
 favorite:false
+
 
 }
 
-},
-
-
-
-mounted(){
-
-this.favorite=false;
 
 },
 
@@ -265,7 +239,6 @@ this.favorite
 
 template:`
 
-
 <div class="card album-card">
 
 
@@ -292,28 +265,13 @@ template:`
 
 <button
 
-class="btn btn-primary w-100 mb-2"
-
-@click="$emit('click')"
-
->
-
-View details
-
-</button>
-
-
-<button
-
-class="btn w-100"
-
-:class="favorite?'btn-danger':'btn-success'"
+class="btn btn-success w-100"
 
 @click="toggleFavorite"
 
 >
 
-{{favorite?"💔 Remove":"❤️ Favorite"}}
+❤️ Favorite
 
 </button>
 
@@ -326,8 +284,8 @@ class="btn w-100"
 
 `
 
-
 });
+
 
 
 
