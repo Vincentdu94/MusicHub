@@ -2,15 +2,27 @@
    GLOBAL
 ========================= */
 
+
+*{
+
+box-sizing:border-box;
+
+}
+
+
+
 body{
 
 background:#121212;
 
 color:white;
 
-font-family:Arial,sans-serif;
+font-family:Arial, sans-serif;
+
+padding-bottom:100px;
 
 }
+
 
 
 
@@ -22,9 +34,11 @@ font-family:Arial,sans-serif;
 
 .navbar{
 
-background:#000 !important;
+background:#000!important;
 
-padding:20px;
+padding:20px 0;
+
+box-shadow:0 5px 20px rgba(0,0,0,.5);
 
 }
 
@@ -57,13 +71,29 @@ flex-wrap:wrap;
 ========================= */
 
 
+.btn{
+
+border-radius:12px;
+
+transition:.3s;
+
+}
+
+
+
+.btn:hover{
+
+transform:scale(1.04);
+
+}
+
+
+
 .btn-success{
 
 background:#1db954;
 
 border:none;
-
-font-weight:bold;
 
 }
 
@@ -77,9 +107,9 @@ background:#17a94a;
 
 
 
-.btn-danger{
+.btn-primary{
 
-background:#e63946;
+background:#5865f2;
 
 border:none;
 
@@ -87,30 +117,10 @@ border:none;
 
 
 
-.btn-danger:hover{
-
-background:#c92d3a;
-
-}
-
-
-
-.btn-outline-light:hover{
-
-background:white;
-
-color:black;
-
-}
-
-
-
-
-
 
 
 /* =========================
-   AUTH LOGIN REGISTER
+   AUTH
 ========================= */
 
 
@@ -118,18 +128,17 @@ color:black;
 
 max-width:450px;
 
-margin-top:80px;
+margin:80px auto;
 
 background:#1e1e1e;
 
 padding:40px;
 
-border-radius:25px;
+border-radius:30px;
 
-box-shadow:0 10px 30px rgba(0,0,0,.5);
+box-shadow:0 10px 35px rgba(0,0,0,.5);
 
 }
-
 
 
 
@@ -137,41 +146,9 @@ box-shadow:0 10px 30px rgba(0,0,0,.5);
 
 text-align:center;
 
-margin-bottom:30px;
-
 font-size:35px;
 
-font-weight:bold;
-
-}
-
-
-
-
-
-.auth-box input{
-
-margin-bottom:15px;
-
-}
-
-
-
-
-.auth-box .btn{
-
-padding:12px;
-
-}
-
-
-
-
-.auth-box p{
-
-text-align:center;
-
-color:#aaa;
+margin-bottom:30px;
 
 }
 
@@ -186,11 +163,13 @@ color:#aaa;
 
 .form-control{
 
-background:#222;
+background:#242424;
 
 color:white;
 
 border:none;
+
+border-radius:12px;
 
 padding:15px;
 
@@ -200,11 +179,13 @@ padding:15px;
 
 .form-control:focus{
 
-background:#222;
+background:#242424;
 
 color:white;
 
 border:1px solid #1db954;
+
+box-shadow:none;
 
 }
 
@@ -222,8 +203,9 @@ color:#888;
 
 
 
+
 /* =========================
-   WELCOME
+   TITLES
 ========================= */
 
 
@@ -239,28 +221,122 @@ font-weight:bold;
 
 font-weight:bold;
 
+margin-bottom:30px;
+
 }
 
 
 
 
 
+
+
 /* =========================
-   CARDS FUTURES PAGES
+   ALBUM CARDS
 ========================= */
 
 
-.album-card,
-
-.artist-card,
-
-.profile-card,
-
-.stat-card{
+.album-card{
 
 background:#1e1e1e;
 
-border-radius:20px;
+border:none;
+
+border-radius:25px;
+
+overflow:hidden;
+
+color:white;
+
+height:100%;
+
+transition:.3s;
+
+}
+
+
+
+.album-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 15px 30px rgba(0,0,0,.6);
+
+}
+
+
+
+.album-card img{
+
+width:100%;
+
+height:300px;
+
+object-fit:cover;
+
+}
+
+
+
+.album-card .card-body{
+
+padding:25px;
+
+}
+
+
+
+.artist{
+
+color:#1db954;
+
+font-weight:bold;
+
+}
+
+
+
+
+
+
+/* =========================
+   DISCOVER
+========================= */
+
+
+.discover-tools{
+
+background:#1e1e1e;
+
+padding:30px;
+
+border-radius:25px;
+
+margin-bottom:40px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+
+}
+
+
+
+
+
+
+/* =========================
+   ARTISTS
+========================= */
+
+
+.artist-card{
+
+background:#1e1e1e;
+
+border:none;
+
+border-radius:25px;
+
+overflow:hidden;
 
 color:white;
 
@@ -268,14 +344,285 @@ color:white;
 
 
 
+.artist-card img{
+
+height:300px;
+
+width:100%;
+
+object-fit:cover;
+
+}
+
+
+
+
+
+.artist-detail,
+
+.album-detail{
+
+background:#1e1e1e;
+
+border:none;
+
+border-radius:30px;
+
+color:white;
+
+padding:20px;
+
+}
+
+
+
+.artist-detail img,
+
+.album-detail img{
+
+max-width:350px;
+
+border-radius:20px;
+
+}
+
+
+
 
 
 /* =========================
-   RESPONSIVE
+   PROFILE
+========================= */
+
+
+.profile-advanced{
+
+background:#1e1e1e;
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:0 10px 35px rgba(0,0,0,.5);
+
+}
+
+
+
+.profile-header{
+
+display:flex;
+
+align-items:center;
+
+gap:30px;
+
+margin-bottom:40px;
+
+}
+
+
+
+.avatar{
+
+width:130px;
+
+height:130px;
+
+border-radius:50%;
+
+background:#000;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:70px;
+
+box-shadow:0 0 30px #1db954;
+
+}
+
+
+
+.profile-header h1{
+
+font-size:45px;
+
+}
+
+
+
+
+
+/* =========================
+   DASHBOARD STATS
+========================= */
+
+
+.stat-card{
+
+background:#1e1e1e;
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+margin-bottom:20px;
+
+transition:.3s;
+
+}
+
+
+
+.stat-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+.stat-card h1{
+
+font-size:60px;
+
+}
+
+
+
+.stat-card h2{
+
+color:#1db954;
+
+font-size:40px;
+
+}
+
+
+
+
+
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+
+.music-player{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:#181818;
+
+padding:20px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:25px;
+
+z-index:999;
+
+box-shadow:0 -5px 25px rgba(0,0,0,.7);
+
+}
+
+
+
+.music-player h5{
+
+margin:0;
+
+}
+
+
+
+.music-player p{
+
+margin:0;
+
+color:#aaa;
+
+}
+
+
+
+.music-player input{
+
+width:40%;
+
+}
+
+
+
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+
+.album-card,
+.artist-card,
+.stat-card{
+
+animation:fade .4s ease;
+
+}
+
+
+
+@keyframes fade{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+   MOBILE
 ========================= */
 
 
 @media(max-width:768px){
+
 
 
 .nav-buttons{
@@ -286,11 +633,52 @@ justify-content:center;
 
 
 
-.auth-box{
+.profile-header{
 
-margin:40px 20px;
+flex-direction:column;
+
+text-align:center;
 
 }
+
+
+
+.profile-header h1{
+
+font-size:35px;
+
+}
+
+
+
+.avatar{
+
+width:100px;
+
+height:100px;
+
+font-size:55px;
+
+}
+
+
+
+.music-player{
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+
+
+.music-player input{
+
+width:90%;
+
+}
+
 
 
 }
