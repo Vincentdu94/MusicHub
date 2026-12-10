@@ -30,6 +30,7 @@ rel="stylesheet">
 <div id="app">
 
 
+
 <nav class="navbar navbar-dark bg-black">
 
 <div class="container">
@@ -40,8 +41,8 @@ rel="stylesheet">
 </h3>
 
 
-
 <div>
+
 
 <button 
 class="btn btn-outline-success me-2"
@@ -51,7 +52,6 @@ class="btn btn-outline-success me-2"
 Albums
 
 </button>
-
 
 
 <button 
@@ -75,46 +75,25 @@ Artists
 
 
 
-<section class="hero">
 
-<div class="container text-center">
-
-
-<h1>
-Discover Your Favorite Music
-</h1>
+<!-- ALBUM LIST -->
 
 
-<p>
-Explore albums and artists.
-</p>
-
-
-</div>
-
-</section>
-
-
-
-
-
-<!-- ALBUM PAGE -->
-
-
-<div v-if="page==='albums'" class="container my-5">
+<div 
+v-if="page==='albums'"
+class="container my-5"
+>
 
 
 <input
 
 class="form-control form-control-lg mb-5"
 
-placeholder="🔍 Search albums..."
+placeholder="🔍 Search..."
 
 v-model="search"
 
-
 >
-
 
 
 
@@ -135,6 +114,7 @@ v-for="album in filteredAlbums"
 
 :key="album.id"
 
+
 >
 
 
@@ -142,7 +122,10 @@ v-for="album in filteredAlbums"
 
 :album="album"
 
+@click="openAlbum(album)"
+
 @favorite-change="handleFavorite"
+
 
 >
 
@@ -162,65 +145,105 @@ v-for="album in filteredAlbums"
 
 
 
-<!-- ARTISTS PAGE -->
 
-
-<div v-if="page==='artists'" class="container my-5">
-
-
-<h2>
-🎤 Artists
-</h2>
-
-
-
-<div class="row">
+<!-- ALBUM DETAILS -->
 
 
 <div
 
-class="col-lg-4 mb-4"
+v-if="page==='detail'"
 
-v-for="artist in artists"
-
-:key="artist"
+class="container my-5"
 
 
 >
-
-
-<div class="card album-card p-4">
-
-
-<h3>
-
-🎤 {{artist}}
-
-</h3>
-
-
-<p>
-
-{{countAlbums(artist)}} album(s)
-
-</p>
 
 
 <button
 
-class="btn btn-success"
+class="btn btn-success mb-4"
 
-@click="searchArtist(artist)"
+@click="page='albums'"
 
 >
 
-View albums
+⬅ Back
 
 </button>
 
 
 
-</div>
+
+<div class="card album-detail">
+
+
+<img
+
+:src="selectedAlbum.image"
+
+>
+
+
+
+<div class="card-body">
+
+
+<h1>
+
+{{selectedAlbum.title}}
+
+</h1>
+
+
+<h3 class="artist">
+
+{{selectedAlbum.artist}}
+
+</h3>
+
+
+<p>
+🎵 Genre : {{selectedAlbum.genre}}
+</p>
+
+
+<p>
+📅 Year : {{selectedAlbum.year}}
+</p>
+
+
+
+<p>
+
+{{selectedAlbum.description}}
+
+</p>
+
+
+
+
+<h3>
+🎶 Tracklist
+</h3>
+
+
+
+<ul>
+
+
+<li
+
+v-for="song in selectedAlbum.tracks"
+
+>
+
+
+{{song}}
+
+</li>
+
+
+</ul>
 
 
 </div>
@@ -236,7 +259,6 @@ View albums
 
 
 </div>
-
 
 
 
