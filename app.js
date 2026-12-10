@@ -1,139 +1,148 @@
 const app = Vue.createApp({
 
-    data() {
+data(){
 
-        return {
+return{
 
-            search: "",
 
-            favorites: [],
+search:"",
 
+favorites:[],
 
-            albums: [
 
-                {
-                    id:1,
-                    title:"After Hours",
-                    artist:"The Weeknd",
-                    genre:"Pop",
-                    year:2020,
-                    image:"https://picsum.photos/400/400?1"
-                },
+albums:[
 
 
-                {
-                    id:2,
-                    title:"DAMN.",
-                    artist:"Kendrick Lamar",
-                    genre:"Rap",
-                    year:2017,
-                    image:"https://picsum.photos/400/400?2"
-                },
+{
+id:1,
+title:"After Hours",
+artist:"The Weeknd",
+genre:"Pop",
+year:2020,
+image:"https://picsum.photos/400/400?1"
+},
 
 
-                {
-                    id:3,
-                    title:"1989",
-                    artist:"Taylor Swift",
-                    genre:"Pop",
-                    year:2014,
-                    image:"https://picsum.photos/400/400?3"
-                },
+{
+id:2,
+title:"DAMN.",
+artist:"Kendrick Lamar",
+genre:"Rap",
+year:2017,
+image:"https://picsum.photos/400/400?2"
+},
 
 
-                {
-                    id:4,
-                    title:"Future Nostalgia",
-                    artist:"Dua Lipa",
-                    genre:"Pop",
-                    year:2020,
-                    image:"https://picsum.photos/400/400?4"
-                }
+{
+id:3,
+title:"1989",
+artist:"Taylor Swift",
+genre:"Pop",
+year:2014,
+image:"https://picsum.photos/400/400?3"
+},
 
-            ]
 
-        }
+{
+id:4,
+title:"Future Nostalgia",
+artist:"Dua Lipa",
+genre:"Pop",
+year:2020,
+image:"https://picsum.photos/400/400?4"
+},
 
-    },
 
+{
+id:5,
+title:"Astroworld",
+artist:"Travis Scott",
+genre:"Rap",
+year:2018,
+image:"https://picsum.photos/400/400?5"
+}
 
 
-    computed:{
+]
 
 
-        filteredAlbums(){
+}
 
+},
 
-            if(this.search.trim() === ""){
 
-                return this.albums;
 
-            }
+computed:{
 
 
-            let text = this.search.toLowerCase();
+filteredAlbums(){
 
 
+let search = this.search.toLowerCase();
 
-            return this.albums.filter(album => {
 
+return this.albums.filter(album=>{
 
-                return (
 
-                    album.title.toLowerCase().includes(text)
+return (
 
-                    ||
+album.title.toLowerCase().includes(search)
 
-                    album.artist.toLowerCase().includes(text)
+||
 
-                    ||
+album.artist.toLowerCase().includes(search)
 
-                    album.genre.toLowerCase().includes(text)
+||
 
-                );
+album.genre.toLowerCase().includes(search)
 
 
-            });
+);
 
 
-        }
+});
 
 
-    },
+}
 
 
+},
 
-    methods:{
 
 
-        handleFavorite(album,status){
+methods:{
 
 
-            if(status){
+handleFavorite(album,status){
 
 
-                this.favorites.push(album);
+if(status){
 
 
-            }
+this.favorites.push(album);
 
-            else{
 
+}
 
-                this.favorites = this.favorites.filter(
 
-                    fav => fav.id !== album.id
+else{
 
-                );
 
+this.favorites=this.favorites.filter(
 
-            }
+fav=>fav.id!==album.id
 
+);
 
-        }
 
+}
 
-    }
+
+}
+
+
+}
+
 
 
 });
@@ -145,114 +154,121 @@ const app = Vue.createApp({
 app.component("album-card",{
 
 
+props:{
 
-    props:{
 
+album:Object
 
-        album:Object
 
+},
 
-    },
 
 
+data(){
 
-    data(){
 
+return{
 
-        return{
 
+favorite:false
 
-            favorite:false
 
+}
 
-        }
 
+},
 
-    },
 
 
+methods:{
 
-    methods:{
 
+toggleFavorite(){
 
-        toggleFavorite(){
 
+this.favorite=!this.favorite;
 
-            this.favorite = !this.favorite;
 
+this.$emit(
 
+"favorite-change",
 
-            this.$emit(
+this.album,
 
-                "favorite-change",
+this.favorite
 
-                this.album,
+);
 
-                this.favorite
 
-            );
+}
 
 
-        }
+},
 
 
-    },
 
+template:`
 
 
-    template:`
+<div class="card album-card">
 
 
-    <div class="card album-card">
+<img :src="album.image">
 
 
-        <img :src="album.image">
+<div class="card-body">
 
 
-        <div class="card-body">
+<h4>
 
+{{album.title}}
 
-            <h4>
-                {{ album.title }}
-            </h4>
+</h4>
 
 
-            <p class="artist">
-                {{ album.artist }}
-            </p>
+<p class="artist">
 
+{{album.artist}}
 
-            <p>
-                🎵 {{ album.genre }}
-            </p>
+</p>
 
 
-            <p>
-                📅 {{ album.year }}
-            </p>
+<p>
 
+🎵 {{album.genre}}
 
-            <button
+</p>
 
-            class="btn btn-success w-100"
 
-            @click="toggleFavorite"
+<p>
 
-            >
+📅 {{album.year}}
 
-                {{ favorite ? "💔 Remove" : "❤️ Favorite" }}
+</p>
 
-            </button>
 
+<button
 
-        </div>
+class="btn btn-success w-100"
 
+@click="toggleFavorite"
 
-    </div>
+>
 
 
-    `
+{{favorite ? "💔 Remove Favorite":"❤️ Favorite"}}
 
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+`
 
 
 });
@@ -261,5 +277,3 @@ app.component("album-card",{
 
 
 app.mount("#app");
-
-</html>
