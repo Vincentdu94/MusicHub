@@ -20,7 +20,6 @@ rel="stylesheet">
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-
 </head>
 
 
@@ -30,8 +29,8 @@ rel="stylesheet">
 <div id="app">
 
 
-
 <nav class="navbar navbar-dark bg-black">
+
 
 <div class="container">
 
@@ -41,26 +40,33 @@ rel="stylesheet">
 </h3>
 
 
+
 <div>
 
 
-<button 
+<button
 class="btn btn-outline-success me-2"
 @click="page='albums'"
 >
-
 Albums
-
 </button>
 
 
-<button 
-class="btn btn-outline-success"
+
+<button
+class="btn btn-outline-success me-2"
 @click="page='artists'"
 >
-
 Artists
+</button>
 
+
+
+<button
+class="btn btn-outline-warning"
+@click="page='favorites'"
+>
+❤️ Favorites ({{favorites.length}})
 </button>
 
 
@@ -68,6 +74,7 @@ Artists
 
 
 </div>
+
 
 </nav>
 
@@ -75,11 +82,10 @@ Artists
 
 
 
+<!-- ALBUMS -->
 
-<!-- ALBUM LIST -->
 
-
-<div 
+<div
 v-if="page==='albums'"
 class="container my-5"
 >
@@ -114,7 +120,6 @@ v-for="album in filteredAlbums"
 
 :key="album.id"
 
-
 >
 
 
@@ -122,10 +127,11 @@ v-for="album in filteredAlbums"
 
 :album="album"
 
-@click="openAlbum(album)"
+:favorites="favorites"
 
 @favorite-change="handleFavorite"
 
+@click="openAlbum(album)"
 
 >
 
@@ -145,8 +151,153 @@ v-for="album in filteredAlbums"
 
 
 
+<!-- FAVORITES -->
 
-<!-- ALBUM DETAILS -->
+
+<div
+
+v-if="page==='favorites'"
+
+class="container my-5"
+
+>
+
+
+<h2>
+❤️ My Favorites
+</h2>
+
+
+
+<div
+
+v-if="favorites.length===0"
+
+class="alert alert-dark"
+
+>
+
+No favorite albums yet.
+
+</div>
+
+
+
+
+
+<div class="row">
+
+
+<div
+
+class="col-lg-4 col-md-6 mb-4"
+
+v-for="album in favorites"
+
+:key="album.id"
+
+>
+
+
+<album-card
+
+:album="album"
+
+@favorite-change="handleFavorite"
+
+>
+
+</album-card>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ARTISTS -->
+
+
+<div
+
+v-if="page==='artists'"
+
+class="container my-5"
+
+>
+
+
+<h2>
+🎤 Artists
+</h2>
+
+
+
+<div class="row">
+
+
+<div
+
+class="col-lg-4 mb-4"
+
+v-for="artist in artists"
+
+:key="artist"
+
+>
+
+
+<div class="card album-card p-4">
+
+
+<h3>
+🎤 {{artist}}
+</h3>
+
+
+<p>
+{{countAlbums(artist)}} album(s)
+</p>
+
+
+<button
+
+class="btn btn-success"
+
+@click="searchArtist(artist)"
+
+>
+View albums
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- DETAILS -->
 
 
 <div
@@ -154,7 +305,6 @@ v-for="album in filteredAlbums"
 v-if="page==='detail'"
 
 class="container my-5"
-
 
 >
 
@@ -173,53 +323,38 @@ class="btn btn-success mb-4"
 
 
 
-
 <div class="card album-detail">
 
 
-<img
-
-:src="selectedAlbum.image"
-
->
-
+<img :src="selectedAlbum.image">
 
 
 <div class="card-body">
 
 
 <h1>
-
 {{selectedAlbum.title}}
-
 </h1>
 
 
 <h3 class="artist">
-
 {{selectedAlbum.artist}}
-
 </h3>
 
 
 <p>
-🎵 Genre : {{selectedAlbum.genre}}
+🎵 {{selectedAlbum.genre}}
 </p>
 
 
 <p>
-📅 Year : {{selectedAlbum.year}}
+📅 {{selectedAlbum.year}}
 </p>
 
 
-
 <p>
-
 {{selectedAlbum.description}}
-
 </p>
-
-
 
 
 <h3>
@@ -227,16 +362,10 @@ class="btn btn-success mb-4"
 </h3>
 
 
-
 <ul>
 
 
-<li
-
-v-for="song in selectedAlbum.tracks"
-
->
-
+<li v-for="song in selectedAlbum.tracks">
 
 {{song}}
 
@@ -253,7 +382,6 @@ v-for="song in selectedAlbum.tracks"
 
 
 </div>
-
 
 
 
