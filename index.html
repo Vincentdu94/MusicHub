@@ -30,6 +30,11 @@ rel="stylesheet">
 <div id="app">
 
 
+
+
+
+<!-- NAVBAR -->
+
 <nav class="navbar navbar-dark bg-black">
 
 
@@ -42,39 +47,52 @@ rel="stylesheet">
 
 
 
-<div>
+
+<div class="nav-buttons">
 
 
 <button
-class="btn btn-outline-light me-2"
+
+class="btn btn-outline-light"
+
 @click="page='home'"
+
 >
-🏠 Home
+🏠
 </button>
 
 
 
 <button
-class="btn btn-outline-success me-2"
+
+class="btn btn-outline-success"
+
 @click="page='albums'"
+
 >
-🎧 Albums
+🎧
 </button>
 
 
 
 <button
-class="btn btn-outline-primary me-2"
+
+class="btn btn-outline-primary"
+
 @click="page='artists'"
+
 >
-🎤 Artists
+🎤
 </button>
 
 
 
 <button
-class="btn btn-outline-warning me-2"
+
+class="btn btn-outline-warning"
+
 @click="page='favorites'"
+
 >
 ❤️ {{favorites.length}}
 </button>
@@ -82,14 +100,61 @@ class="btn btn-outline-warning me-2"
 
 
 <button
+
 class="btn btn-outline-info"
-@click="page='profile'"
+
+@click="page='dashboard'"
+
 >
-👤 {{profile.name || "Profile"}}
+📊
 </button>
 
 
+
+<button
+
+class="btn btn-outline-secondary"
+
+@click="page='profile'"
+
+>
+👤 {{currentUser?.name || "Profile"}}
+</button>
+
+
+
+
+
+<button
+
+v-if="!currentUser"
+
+class="btn btn-danger"
+
+@click="page='login'"
+
+>
+🔐 Login
+</button>
+
+
+
+<button
+
+v-if="currentUser"
+
+class="btn btn-danger"
+
+@click="logout"
+
+>
+Logout
+</button>
+
+
+
 </div>
+
 
 
 </div>
@@ -101,7 +166,243 @@ class="btn btn-outline-info"
 
 
 
-<!-- ARTISTS LIST -->
+
+
+
+
+<!-- LOGIN -->
+
+
+<div
+
+v-if="page==='login'"
+
+class="container auth-box"
+
+>
+
+
+<h2>
+🔐 Login
+</h2>
+
+
+
+<input
+
+class="form-control mb-3"
+
+placeholder="Email"
+
+v-model="login.email"
+
+>
+
+
+
+<input
+
+class="form-control mb-3"
+
+type="password"
+
+placeholder="Password"
+
+v-model="login.password"
+
+>
+
+
+
+<button
+
+class="btn btn-success w-100"
+
+@click="loginUser"
+
+>
+
+Login
+
+</button>
+
+
+
+
+<p class="mt-3">
+
+
+No account?
+
+
+<button
+
+class="btn btn-link"
+
+@click="page='register'"
+
+>
+
+Register
+
+</button>
+
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- REGISTER -->
+
+
+<div
+
+v-if="page==='register'"
+
+class="container auth-box"
+
+>
+
+
+<h2>
+📝 Register
+</h2>
+
+
+
+
+<input
+
+class="form-control mb-3"
+
+placeholder="Name"
+
+v-model="register.name"
+
+>
+
+
+
+<input
+
+class="form-control mb-3"
+
+placeholder="Email"
+
+v-model="register.email"
+
+>
+
+
+
+<input
+
+class="form-control mb-3"
+
+type="password"
+
+placeholder="Password"
+
+v-model="register.password"
+
+>
+
+
+
+<button
+
+class="btn btn-success w-100"
+
+@click="registerUser"
+
+>
+
+Create account
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- HOME -->
+
+
+<div
+
+v-if="page==='home'"
+
+class="container my-5"
+
+>
+
+
+<h1>
+
+Welcome {{currentUser?.name || "Guest"}} 🎵
+
+</h1>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ALBUMS -->
+
+
+<div
+
+v-if="page==='albums'"
+
+class="container my-5"
+
+>
+
+
+<h2>
+
+🎧 Albums
+
+</h2>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ARTISTS -->
 
 
 <div
@@ -114,232 +415,17 @@ class="container my-5"
 
 
 <h2>
+
 🎤 Artists
-</h2>
 
-
-
-<div class="row">
-
-
-<div
-
-class="col-lg-4 col-md-6 mb-4"
-
-v-for="artist in artists"
-
-:key="artist.name"
-
->
-
-
-<div class="card artist-card">
-
-
-<img :src="artist.image">
-
-
-
-<div class="card-body">
-
-
-<h3>
-{{artist.name}}
-</h3>
-
-
-<p>
-{{artist.bio.substring(0,80)}}...
-</p>
-
-
-<button
-
-class="btn btn-success w-100"
-
-@click="openArtist(artist)"
-
->
-
-View artist
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- ARTIST DETAIL -->
-
-
-<div
-
-v-if="page==='artistDetail'"
-
-class="container my-5"
-
->
-
-
-<button
-
-class="btn btn-success mb-4"
-
-@click="page='artists'"
-
->
-
-⬅ Back
-
-</button>
-
-
-
-
-
-<div class="card artist-detail">
-
-
-<img :src="selectedArtist.image">
-
-
-
-<div class="card-body">
-
-
-<h1>
-
-{{selectedArtist.name}}
-
-</h1>
-
-
-<p>
-
-{{selectedArtist.bio}}
-
-</p>
-
-
-
-<h3>
-
-🎧 Albums
-
-</h3>
-
-
-
-<div class="row">
-
-
-<div
-
-class="col-md-4 mb-3"
-
-v-for="album in artistAlbums"
-
-:key="album.id"
-
->
-
-
-<div class="card album-card">
-
-
-<img :src="album.image">
-
-
-<div class="card-body">
-
-
-<h4>
-{{album.title}}
-</h4>
-
-
-<p class="artist">
-{{album.year}}
-</p>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<!-- HOME -->
-
-<div
-v-if="page==='home'"
-class="container my-5"
->
-
-
-<h1>
-Welcome {{profile.name || "Guest"}} 🎵
-</h1>
-
-
-</div>
-
-
-
-
-
-<!-- ALBUMS -->
-
-<div
-v-if="page==='albums'"
-class="container my-5"
->
-
-
-<h2>
-🎧 Albums
 </h2>
 
 
 </div>
+
+
+
+
 
 
 
@@ -347,18 +433,57 @@ class="container my-5"
 
 <!-- FAVORITES -->
 
+
 <div
+
 v-if="page==='favorites'"
+
 class="container my-5"
+
 >
 
 
 <h2>
+
 ❤️ Favorites
+
 </h2>
 
 
 </div>
+
+
+
+
+
+
+
+
+
+<!-- DASHBOARD -->
+
+
+<div
+
+v-if="page==='dashboard'"
+
+class="container my-5"
+
+>
+
+
+<h2>
+
+📊 Dashboard
+
+</h2>
+
+
+</div>
+
+
+
+
 
 
 
@@ -366,14 +491,20 @@ class="container my-5"
 
 <!-- PROFILE -->
 
+
 <div
+
 v-if="page==='profile'"
+
 class="container my-5"
+
 >
 
 
 <h2>
+
 👤 Profile
+
 </h2>
 
 
@@ -384,7 +515,10 @@ class="container my-5"
 
 
 
+
 </div>
+
+
 
 
 
