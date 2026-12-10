@@ -5,7 +5,7 @@ data(){
 return{
 
 
-page:"dashboard",
+page:"artists",
 
 search:"",
 
@@ -24,37 +24,130 @@ avatar:"🎧"
 
 
 
+selectedArtist:null,
+
+
+
+artists:[
+
+
+{
+name:"The Weeknd",
+
+image:"https://picsum.photos/500/500?10",
+
+bio:"The Weeknd is a Canadian artist known for his unique mix of pop, R&B and atmospheric sounds."
+
+},
+
+
+
+{
+name:"Kendrick Lamar",
+
+image:"https://picsum.photos/500/500?11",
+
+bio:"Kendrick Lamar is a famous rapper known for his storytelling and powerful lyrics."
+
+},
+
+
+
+{
+name:"Taylor Swift",
+
+image:"https://picsum.photos/500/500?12",
+
+bio:"Taylor Swift is a worldwide pop artist known for her songwriting and successful albums."
+
+},
+
+
+
+{
+name:"Travis Scott",
+
+image:"https://picsum.photos/500/500?13",
+
+bio:"Travis Scott is a rapper known for his energetic performances and unique style."
+
+}
+
+
+],
+
+
+
+
 albums:[
 
 
 {
 id:1,
+
 title:"After Hours",
+
 artist:"The Weeknd",
-genre:"Pop",
+
 year:2020,
+
+genre:"Pop",
+
 image:"https://picsum.photos/400/400?1"
+
 },
+
 
 
 {
 id:2,
+
 title:"DAMN.",
+
 artist:"Kendrick Lamar",
-genre:"Rap",
+
 year:2017,
+
+genre:"Rap",
+
 image:"https://picsum.photos/400/400?2"
+
 },
+
 
 
 {
 id:3,
+
 title:"1989",
+
 artist:"Taylor Swift",
-genre:"Pop",
+
 year:2014,
+
+genre:"Pop",
+
 image:"https://picsum.photos/400/400?3"
+
+},
+
+
+
+{
+id:4,
+
+title:"Astroworld",
+
+artist:"Travis Scott",
+
+year:2018,
+
+genre:"Rap",
+
+image:"https://picsum.photos/400/400?4"
+
 }
+
 
 
 ]
@@ -66,65 +159,55 @@ image:"https://picsum.photos/400/400?3"
 
 
 
+
+
+
 computed:{
 
 
-filteredAlbums(){
+
+artistAlbums(){
 
 
-let text=this.search.toLowerCase();
+if(!this.selectedArtist){
+
+return [];
+
+}
 
 
-return this.albums.filter(album=>
+return this.albums.filter(
 
-
-album.title.toLowerCase().includes(text)
-
-||
-
-album.artist.toLowerCase().includes(text)
-
-);
-
-
-},
-
-
-
-artists(){
-
-
-return [...new Set(this.albums.map(a=>a.artist))];
-
-
-},
-
-
-
-averageYear(){
-
-
-let total=this.albums.reduce(
-
-(sum,a)=>sum+a.year,
-
-0
+album => album.artist === this.selectedArtist.name
 
 );
-
-
-return Math.round(total/this.albums.length);
 
 
 }
 
 
+
 },
 
 
 
 
+
 methods:{
+
+
+
+openArtist(artist){
+
+
+this.selectedArtist = artist;
+
+
+this.page="artistDetail";
+
+
+},
+
 
 
 
@@ -140,14 +223,13 @@ JSON.stringify(this.profile)
 );
 
 
-alert("Profile saved");
-
-
 },
 
 
 
+
 handleFavorite(album,status){
+
 
 
 if(status){
@@ -190,7 +272,10 @@ JSON.stringify(this.favorites)
 }
 
 
+
+
 }
+
 
 
 
@@ -200,111 +285,6 @@ JSON.stringify(this.favorites)
 
 
 
-
-
-app.component("album-card",{
-
-
-props:{
-
-album:Object
-
-},
-
-
-data(){
-
-return{
-
-favorite:false
-
-}
-
-},
-
-
-methods:{
-
-
-toggleFavorite(){
-
-
-this.favorite=!this.favorite;
-
-
-this.$emit(
-
-"favorite-change",
-
-this.album,
-
-this.favorite
-
-);
-
-
-}
-
-
-},
-
-
-
-template:`
-
-
-<div class="card album-card">
-
-
-<img :src="album.image">
-
-
-<div class="card-body">
-
-
-<h4>
-
-{{album.title}}
-
-</h4>
-
-
-<p class="artist">
-
-{{album.artist}}
-
-</p>
-
-
-<p>
-🎵 {{album.genre}}
-</p>
-
-
-<button
-
-class="btn btn-success w-100"
-
-@click="toggleFavorite"
-
->
-
-❤️ Favorite
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-`
-
-
-
-});
 
 
 
