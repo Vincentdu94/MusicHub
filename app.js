@@ -4,6 +4,7 @@ const app = Vue.createApp({
         return {
 
             favorites: [],
+
             search: "",
 
             albums: [
@@ -75,7 +76,9 @@ const app = Vue.createApp({
             return this.albums.filter(album =>
 
                 album.title.toLowerCase().includes(this.search.toLowerCase()) ||
+
                 album.artist.toLowerCase().includes(this.search.toLowerCase()) ||
+
                 album.genre.toLowerCase().includes(this.search.toLowerCase())
 
             )
@@ -89,9 +92,9 @@ const app = Vue.createApp({
 
         addFavorite(album) {
 
-            if (!this.favorites.includes(album)) {
+            if (!this.favorites.some(fav => fav.id === album.id)) {
 
-                this.favorites.push(album)
+                this.favorites.push(album);
 
             }
 
@@ -102,20 +105,38 @@ const app = Vue.createApp({
 
             this.favorites = this.favorites.filter(
                 fav => fav.id !== album.id
-            )
+            );
+
+        },
+
+
+        handleFavorite(album, status) {
+
+            if (status) {
+
+                this.addFavorite(album);
+
+            } else {
+
+                this.removeFavorite(album);
+
+            }
 
         }
 
     }
 
-})
+
+});
 
 
 
 app.component("album-card", {
 
     props: {
+
         album: Object
+
     },
 
 
@@ -134,13 +155,14 @@ app.component("album-card", {
 
         toggleFavorite() {
 
-            this.favorite = !this.favorite
+            this.favorite = !this.favorite;
+
 
             this.$emit(
                 "favorite-change",
                 this.album,
                 this.favorite
-            )
+            );
 
         }
 
@@ -154,13 +176,16 @@ app.component("album-card", {
 
         <img 
         :src="album.image" 
-        class="card-img-top">
+        class="card-img-top"
+        :alt="album.title">
 
 
         <div class="card-body">
 
 
-            <h4>{{ album.title }}</h4>
+            <h4>
+                {{ album.title }}
+            </h4>
 
 
             <p class="artist">
@@ -187,7 +212,7 @@ app.component("album-card", {
             @click="toggleFavorite">
 
 
-            {{ favorite ? "💔 Remove Favorite" : "❤️ Add Favorite" }}
+                {{ favorite ? "💔 Remove Favorite" : "❤️ Add Favorite" }}
 
 
             </button>
@@ -200,10 +225,10 @@ app.component("album-card", {
 
     `
 
-})
+});
 
 
 
-app.mount("#app")
+app.mount("#app");
 
 app.mount("#app")
