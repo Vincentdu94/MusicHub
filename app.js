@@ -60,23 +60,31 @@ const app = Vue.createApp({
         filteredAlbums(){
 
 
+            let searchText = this.search.trim().toLowerCase();
+
+
+            if(searchText === ""){
+
+                return this.albums;
+
+            }
+
+
+
             return this.albums.filter(album => {
-
-
-                let text = this.search.toLowerCase();
 
 
                 return (
 
-                    album.title.toLowerCase().includes(text)
+                    album.title.toLowerCase().includes(searchText)
 
                     ||
 
-                    album.artist.toLowerCase().includes(text)
+                    album.artist.toLowerCase().includes(searchText)
 
                     ||
 
-                    album.genre.toLowerCase().includes(text)
+                    album.genre.toLowerCase().includes(searchText)
 
                 );
 
@@ -99,7 +107,7 @@ const app = Vue.createApp({
             if(status){
 
 
-                if(!this.favorites.includes(album)){
+                if(!this.favorites.some(fav => fav.id === album.id)){
 
 
                     this.favorites.push(album);
@@ -140,7 +148,6 @@ const app = Vue.createApp({
 app.component("album-card",{
 
 
-
     props:{
 
 
@@ -148,7 +155,6 @@ app.component("album-card",{
 
 
     },
-
 
 
     data(){
@@ -164,7 +170,6 @@ app.component("album-card",{
 
 
     },
-
 
 
     methods:{
@@ -193,7 +198,6 @@ app.component("album-card",{
     },
 
 
-
     template:`
 
 
@@ -215,7 +219,12 @@ app.component("album-card",{
 
 
             <p>
-                {{album.genre}} - {{album.year}}
+                🎵 {{album.genre}}
+            </p>
+
+
+            <p>
+                📅 {{album.year}}
             </p>
 
 
@@ -227,11 +236,9 @@ app.component("album-card",{
 
             @click="toggleFavorite"
 
-
             >
 
-            {{favorite ? "💔 Remove":"❤️ Favorite"}}
-
+            {{favorite ? "💔 Remove Favorite":"❤️ Favorite"}}
 
             </button>
 
@@ -245,9 +252,7 @@ app.component("album-card",{
     `
 
 
-
 });
-
 
 
 
