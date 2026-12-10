@@ -6,6 +6,7 @@ const app = Vue.createApp({
             favorites: [],
 
             albums: [
+
                 {
                     id: 1,
                     title: "After Hours",
@@ -14,6 +15,7 @@ const app = Vue.createApp({
                     year: 2020,
                     image: "https://picsum.photos/400/400?1"
                 },
+
                 {
                     id: 2,
                     title: "DAMN.",
@@ -21,7 +23,44 @@ const app = Vue.createApp({
                     genre: "Rap",
                     year: 2017,
                     image: "https://picsum.photos/400/400?2"
+                },
+
+                {
+                    id: 3,
+                    title: "1989",
+                    artist: "Taylor Swift",
+                    genre: "Pop",
+                    year: 2014,
+                    image: "https://picsum.photos/400/400?3"
+                },
+
+                {
+                    id: 4,
+                    title: "Future Nostalgia",
+                    artist: "Dua Lipa",
+                    genre: "Pop",
+                    year: 2020,
+                    image: "https://picsum.photos/400/400?4"
+                },
+
+                {
+                    id: 5,
+                    title: "Astroworld",
+                    artist: "Travis Scott",
+                    genre: "Rap",
+                    year: 2018,
+                    image: "https://picsum.photos/400/400?5"
+                },
+
+                {
+                    id: 6,
+                    title: "Divide",
+                    artist: "Ed Sheeran",
+                    genre: "Pop",
+                    year: 2017,
+                    image: "https://picsum.photos/400/400?6"
                 }
+
             ]
 
         }
@@ -36,7 +75,8 @@ app.component("album-card", {
     },
 
     template: `
-        <div class="card shadow-sm h-100" style="max-width:400px;margin:auto;">
+
+        <div class="card shadow h-100">
 
             <img :src="album.image" class="card-img-top">
 
@@ -44,15 +84,16 @@ app.component("album-card", {
 
                 <h4>{{ album.title }}</h4>
 
-                <p>{{ album.artist }}</p>
+                <p><strong>Artist :</strong> {{ album.artist }}</p>
 
-                <p>{{ album.genre }}</p>
+                <p><strong>Genre :</strong> {{ album.genre }}</p>
 
-                <p>{{ album.year }}</p>
+                <p><strong>Year :</strong> {{ album.year }}</p>
 
             </div>
 
         </div>
+
     `
 
 })
