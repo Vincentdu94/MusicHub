@@ -1,3 +1,5 @@
+console.log("MusicHub chargé");
+
 const app = Vue.createApp({
 
     data() {
