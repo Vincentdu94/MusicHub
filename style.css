@@ -50,9 +50,9 @@ body{
 
     background:#222;
 
-    border:none;
-
     color:white;
+
+    border:none;
 
 
 }
@@ -61,9 +61,7 @@ body{
 
 .form-control::placeholder{
 
-
     color:#aaa;
-
 
 }
 
@@ -104,9 +102,9 @@ body{
 
     height:300px;
 
-    width:100%;
-
     object-fit:cover;
+
+    width:100%;
 
 
 }
@@ -129,18 +127,6 @@ body{
 
 
     background:#1db954;
-
-    border:none;
-
-
-}
-
-
-
-.btn-danger{
-
-
-    background:#e63946;
 
     border:none;
 
