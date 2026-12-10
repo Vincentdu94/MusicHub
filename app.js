@@ -4,6 +4,7 @@ const app = Vue.createApp({
         return {
 
             favorites: [],
+            search: "",
 
             albums: [
 
@@ -64,6 +65,23 @@ const app = Vue.createApp({
             ]
 
         }
+
+    },
+
+    computed: {
+
+        filteredAlbums() {
+
+            return this.albums.filter(album =>
+
+                album.title.toLowerCase().includes(this.search.toLowerCase()) ||
+                album.artist.toLowerCase().includes(this.search.toLowerCase()) ||
+                album.genre.toLowerCase().includes(this.search.toLowerCase())
+
+            )
+
+        }
+
     }
 
 })
@@ -76,23 +94,31 @@ app.component("album-card", {
 
     template: `
 
-        <div class="card shadow h-100">
+    <div class="card album-card shadow">
 
-            <img :src="album.image" class="card-img-top">
+        <img :src="album.image" class="card-img-top">
 
-            <div class="card-body">
+        <div class="card-body">
 
-                <h4>{{ album.title }}</h4>
+            <h4>{{ album.title }}</h4>
 
-                <p><strong>Artist :</strong> {{ album.artist }}</p>
+            <p class="artist">{{ album.artist }}</p>
 
-                <p><strong>Genre :</strong> {{ album.genre }}</p>
+            <span class="badge bg-success">
+                {{ album.genre }}
+            </span>
 
-                <p><strong>Year :</strong> {{ album.year }}</p>
+            <p class="mt-3">
+                Released : {{ album.year }}
+            </p>
 
-            </div>
+            <button class="btn btn-success w-100">
+                ▶ Listen Now
+            </button>
 
         </div>
+
+    </div>
 
     `
 
