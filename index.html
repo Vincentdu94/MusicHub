@@ -11,7 +11,7 @@
 
 
 <link 
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
 rel="stylesheet">
 
 
@@ -42,15 +42,14 @@ rel="stylesheet">
 
 
 
-
 <div>
 
 
 <button
-class="btn btn-outline-primary me-2"
-@click="page='dashboard'"
+class="btn btn-outline-light me-2"
+@click="page='home'"
 >
-📊 Dashboard
+🏠 Home
 </button>
 
 
@@ -59,7 +58,16 @@ class="btn btn-outline-primary me-2"
 class="btn btn-outline-success me-2"
 @click="page='albums'"
 >
-Albums
+🎧 Albums
+</button>
+
+
+
+<button
+class="btn btn-outline-primary me-2"
+@click="page='artists'"
+>
+🎤 Artists
 </button>
 
 
@@ -93,14 +101,12 @@ class="btn btn-outline-info"
 
 
 
-
-
-<!-- DASHBOARD -->
+<!-- ARTISTS LIST -->
 
 
 <div
 
-v-if="page==='dashboard'"
+v-if="page==='artists'"
 
 class="container my-5"
 
@@ -108,7 +114,7 @@ class="container my-5"
 
 
 <h2>
-📊 MusicHub Dashboard
+🎤 Artists
 </h2>
 
 
@@ -116,356 +122,46 @@ class="container my-5"
 <div class="row">
 
 
+<div
 
-<div class="col-md-3 mb-4">
+class="col-lg-4 col-md-6 mb-4"
 
+v-for="artist in artists"
 
-<div class="stat-card">
+:key="artist.name"
 
+>
 
-<h1>
-🎧
-</h1>
 
+<div class="card artist-card">
 
-<h2>
-{{albums.length}}
-</h2>
 
+<img :src="artist.image">
 
-<p>
-Albums
-</p>
 
 
-</div>
-
-
-</div>
-
-
-
-
-
-<div class="col-md-3 mb-4">
-
-
-<div class="stat-card">
-
-
-<h1>
-🎤
-</h1>
-
-
-<h2>
-{{artists.length}}
-</h2>
-
-
-<p>
-Artists
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-<div class="col-md-3 mb-4">
-
-
-<div class="stat-card">
-
-
-<h1>
-❤️
-</h1>
-
-
-<h2>
-{{favorites.length}}
-</h2>
-
-
-<p>
-Favorites
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-<div class="col-md-3 mb-4">
-
-
-<div class="stat-card">
-
-
-<h1>
-📅
-</h1>
-
-
-<h2>
-{{averageYear}}
-</h2>
-
-
-<p>
-Average year
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-<div class="profile-dashboard">
+<div class="card-body">
 
 
 <h3>
-👤 User
+{{artist.name}}
 </h3>
 
 
-<h2>
-{{profile.avatar}} {{profile.name || "Guest"}}
-</h2>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- ALBUMS -->
-
-
-<div
-
-v-if="page==='albums'"
-
-class="container my-5"
-
->
-
-
-<input
-
-class="form-control form-control-lg mb-5"
-
-placeholder="🔍 Search..."
-
-v-model="search"
-
->
-
-
-<h2>
-🎧 Albums
-</h2>
-
-
-
-<div class="row">
-
-
-<div
-
-class="col-lg-4 col-md-6 mb-4"
-
-v-for="album in filteredAlbums"
-
-:key="album.id"
-
->
-
-
-<album-card
-
-:album="album"
-
-@favorite-change="handleFavorite"
-
->
-
-
-</album-card>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- FAVORITES -->
-
-
-<div
-
-v-if="page==='favorites'"
-
-class="container my-5"
-
->
-
-
-<h2>
-❤️ Favorites
-</h2>
-
-
-
-<div class="row">
-
-
-<div
-
-class="col-lg-4 col-md-6 mb-4"
-
-v-for="album in favorites"
-
-:key="album.id"
-
->
-
-
-<album-card
-
-:album="album"
-
-@favorite-change="handleFavorite"
-
->
-
-</album-card>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- PROFILE -->
-
-
-<div
-
-v-if="page==='profile'"
-
-class="container my-5"
-
->
-
-
-<h2>
-👤 Profile
-</h2>
-
-
-<div class="profile-card p-5">
-
-
-<h1>
-{{profile.avatar}}
-</h1>
-
-
-<input
-
-class="form-control mb-3"
-
-placeholder="Your name"
-
-v-model="profile.name"
-
->
-
-
-
-<select
-
-class="form-control mb-3"
-
-v-model="profile.avatar"
-
->
-
-
-<option>🎧</option>
-
-<option>🎤</option>
-
-<option>🎸</option>
-
-<option>🔥</option>
-
-<option>⭐</option>
-
-
-</select>
-
+<p>
+{{artist.bio.substring(0,80)}}...
+</p>
 
 
 <button
 
-class="btn btn-success"
+class="btn btn-success w-100"
 
-@click="saveProfile"
+@click="openArtist(artist)"
 
 >
 
-Save
+View artist
 
 </button>
 
@@ -476,11 +172,219 @@ Save
 </div>
 
 
-
+</div>
 
 
 </div>
 
+
+</div>
+
+
+
+
+
+
+
+<!-- ARTIST DETAIL -->
+
+
+<div
+
+v-if="page==='artistDetail'"
+
+class="container my-5"
+
+>
+
+
+<button
+
+class="btn btn-success mb-4"
+
+@click="page='artists'"
+
+>
+
+⬅ Back
+
+</button>
+
+
+
+
+
+<div class="card artist-detail">
+
+
+<img :src="selectedArtist.image">
+
+
+
+<div class="card-body">
+
+
+<h1>
+
+{{selectedArtist.name}}
+
+</h1>
+
+
+<p>
+
+{{selectedArtist.bio}}
+
+</p>
+
+
+
+<h3>
+
+🎧 Albums
+
+</h3>
+
+
+
+<div class="row">
+
+
+<div
+
+class="col-md-4 mb-3"
+
+v-for="album in artistAlbums"
+
+:key="album.id"
+
+>
+
+
+<div class="card album-card">
+
+
+<img :src="album.image">
+
+
+<div class="card-body">
+
+
+<h4>
+{{album.title}}
+</h4>
+
+
+<p class="artist">
+{{album.year}}
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- HOME -->
+
+<div
+v-if="page==='home'"
+class="container my-5"
+>
+
+
+<h1>
+Welcome {{profile.name || "Guest"}} 🎵
+</h1>
+
+
+</div>
+
+
+
+
+
+<!-- ALBUMS -->
+
+<div
+v-if="page==='albums'"
+class="container my-5"
+>
+
+
+<h2>
+🎧 Albums
+</h2>
+
+
+</div>
+
+
+
+
+
+<!-- FAVORITES -->
+
+<div
+v-if="page==='favorites'"
+class="container my-5"
+>
+
+
+<h2>
+❤️ Favorites
+</h2>
+
+
+</div>
+
+
+
+
+
+<!-- PROFILE -->
+
+<div
+v-if="page==='profile'"
+class="container my-5"
+>
+
+
+<h2>
+👤 Profile
+</h2>
+
+
+</div>
+
+
+
+
+
+
+</div>
 
 
 
