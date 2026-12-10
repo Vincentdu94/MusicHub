@@ -21,7 +21,7 @@
 
 <div id="app">
 
-    <!-- NAVBAR -->
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
         <div class="container">
 
@@ -71,8 +71,7 @@
         </div>
     </nav>
 
-    <!-- HERO -->
-
+    <!-- Hero -->
     <section class="hero text-center">
 
         <div class="container">
@@ -91,10 +90,24 @@
 
     </section>
 
+    <!-- Premier album -->
+    <div class="container my-5">
+
+        <h2 class="mb-4 text-center">Featured Album</h2>
+
+        <album-card :album="albums[0]"></album-card>
+
+    </div>
+
 </div>
 
+<!-- Vue App -->
 <script src="app.js"></script>
 
+<!-- Components -->
+<script src="components/AlbumCard.js"></script>
+
+<!-- Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
