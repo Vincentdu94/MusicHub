@@ -289,6 +289,27 @@ audio:"audio/meltdown.mp3"
 ]
 
 
+},
+
+{
+    title:"GUTS",
+    artist:"Olivia Rodrigo",
+    genre:"Pop",
+    cover:"images/Olivia-Rodrigo-Guts.webp",
+    tracks:[
+        {
+            title:"vampire",
+            audio:"audio/Olivia Rodrigo - vampire (Official Lyric Video).mp3"
+        },
+        {
+            title:"bad idea right?",
+            audio:"audio/Olivia Rodrigo - bad idea right.mp3"
+        },
+        {
+            title:"get him back!",
+            audio:"audio/Olivia Rodrigo - get him back! (Official Lyric Video).mp3"
+        }
+    ]
 }
 
 
@@ -347,6 +368,13 @@ bio:"Rappeur américain.",
 
 image:"images/Travis_Scott.webp"
 
+},
+
+{
+    name:"Olivia Rodrigo",
+    genre:"Pop",
+    bio:"Chanteuse et actrice américaine connue pour ses titres comme drivers license, good 4 u et vampire.",
+    image:"images/olivia.jpeg"
 }
 
 
