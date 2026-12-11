@@ -179,7 +179,7 @@ genre:"Pop",
 description:"Album After Hours.",
 
 
-image:"https://i.scdn.co/image/ab67616d0000b273efb1e6c1c8b8d6f1e2f6c5d2",
+image:"images/og1.jpg",
 
 
 tracks:[
