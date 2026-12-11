@@ -1060,95 +1060,24 @@ this.page="artistDetail";
 
 playMusic(track){
 
+    this.currentTrack = track;
+    this.showPlayer = true;
 
+    this.$nextTick(() => {
 
-this.currentTrack=track;
+        const audio = this.$refs.audio;
 
+        audio.pause();
 
+        audio.load();
 
-this.showPlayer=true;
+        audio.play();
 
+        this.playing = true;
 
-
-this.playing=true;
-
-
-
-
-
-// création playlist
-
-
-this.playlist=[];
-
-
-
-
-
-
-
-this.albums.forEach(album=>{
-
-
-
-album.tracks.forEach(song=>{
-
-
-
-this.playlist.push(song);
-
-
-
-});
-
-
-
-});
-
-
-
-
-
-
-
-this.currentIndex=this.playlist.findIndex(
-
-
-song=>song.title===track.title
-
-
-);
-
-
-
-
-
-
-
-
-this.$nextTick(()=>{
-
-
-
-if(this.$refs.audio){
-
-
-
-this.$refs.audio.play();
-
-
+    });
 
 }
-
-
-
-});
-
-
-
-
-
-},
 
 
 
@@ -1223,68 +1152,29 @@ this.playing=true;
 
 nextTrack(){
 
+    if(!this.playlist.length) return;
 
+    this.currentIndex++;
 
+    if(this.currentIndex >= this.playlist.length){
+        this.currentIndex = 0;
+    }
 
+    this.currentTrack = this.playlist[this.currentIndex];
 
-if(!this.playlist.length){
+    this.$nextTick(()=>{
 
+        const audio = this.$refs.audio;
 
-return;
+        audio.pause();
 
+        audio.load();
 
-}
+        audio.play();
 
-
-
-
-
-
-
-this.currentIndex++;
-
-
-
-
-
-
-
-if(this.currentIndex>=this.playlist.length){
-
-
-
-this.currentIndex=0;
-
-
+    });
 
 }
-
-
-
-
-
-
-
-this.playMusic(
-
-
-this.playlist[this.currentIndex]
-
-
-);
-
-
-
-
-
-
-
-},
-
-
-
-
-
 
 
 // =========================
@@ -1294,64 +1184,29 @@ this.playlist[this.currentIndex]
 
 previousTrack(){
 
+    if(!this.playlist.length) return;
 
+    this.currentIndex--;
 
+    if(this.currentIndex < 0){
+        this.currentIndex = this.playlist.length - 1;
+    }
 
+    this.currentTrack = this.playlist[this.currentIndex];
 
-if(!this.playlist.length){
+    this.$nextTick(()=>{
 
+        const audio = this.$refs.audio;
 
+        audio.pause();
 
-return;
+        audio.load();
 
+        audio.play();
 
-
-}
-
-
-
-
-
-
-this.currentIndex--;
-
-
-
-
-
-
-
-if(this.currentIndex<0){
-
-
-
-this.currentIndex=this.playlist.length-1;
-
-
+    });
 
 }
-
-
-
-
-
-
-
-this.playMusic(
-
-
-this.playlist[this.currentIndex]
-
-
-);
-
-
-
-
-
-
-},
-
 
 
 
