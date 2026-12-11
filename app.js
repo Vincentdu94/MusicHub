@@ -930,6 +930,9 @@ this.page="home";
 
 handleFavorite(album){
 
+console.log("Current user :", this.currentUser);
+console.log("Favorites :", this.currentUser.favorites);
+console.log("Album :", album);
 
 
 
