@@ -7,7 +7,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
 <title>MusicHub</title>
 
 
@@ -21,7 +20,6 @@ rel="stylesheet">
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-
 </head>
 
 
@@ -32,32 +30,29 @@ rel="stylesheet">
 
 
 
-<!-- ======================
+<!-- =========================
 NAVBAR
-====================== -->
+========================= -->
 
 
-<nav class="navbar">
+<nav class="navbar navbar-dark bg-black p-3">
 
 
 <div class="container-fluid">
 
 
-
-<h2>
+<h2 class="text-success">
 🎵 MusicHub
 </h2>
 
 
 
 
-
-
-<div class="nav-buttons">
+<div class="d-flex gap-2 flex-wrap">
 
 
 
-<button
+<button 
 class="btn btn-outline-light"
 @click="page='home'">
 
@@ -68,13 +63,11 @@ class="btn btn-outline-light"
 
 
 
-
-
-<button
+<button 
 class="btn btn-outline-success"
 @click="page='albums'">
 
-🎧 Albums
+💿 Albums
 
 </button>
 
@@ -82,9 +75,7 @@ class="btn btn-outline-success"
 
 
 
-
-
-<button
+<button 
 class="btn btn-outline-primary"
 @click="page='artists'">
 
@@ -96,72 +87,25 @@ class="btn btn-outline-primary"
 
 
 
-
-
-<button
-class="btn btn-outline-danger ms-2"
+<button 
+class="btn btn-outline-danger"
 @click="page='favorites'">
-❤️ Voir les favoris
+
+❤️ Favoris
+
 </button>
 
 
 
 
 
-
-
-<button
+<button 
 class="btn btn-outline-warning"
-@click="page='recommendations'">
-
-🤖 Reco
-
-</button>
-
-
-
-
-
-
-
-<button
-class="btn btn-outline-secondary"
 @click="page='profile'">
 
 👤 Profil
 
 </button>
-
-
-
-
-
-
-<button
-v-if="!currentUser"
-class="btn btn-success"
-@click="page='login'">
-
-Connexion
-
-</button>
-
-
-
-
-
-
-
-<button
-v-if="currentUser"
-class="btn btn-danger"
-@click="logout">
-
-Déconnexion
-
-</button>
-
-
 
 
 
@@ -182,15 +126,14 @@ Déconnexion
 
 
 
-<!-- ======================
+<!-- =========================
 LOGIN
-====================== -->
+========================= -->
 
 
-<section
+<section 
 v-if="page==='login'"
-class="auth-box">
-
+class="auth-box container mt-5">
 
 
 <h2>
@@ -199,20 +142,15 @@ class="auth-box">
 
 
 
-
-
-
 <input
 
-class="form-control"
+class="form-control mt-3"
 
 placeholder="Email"
 
 v-model="login.email"
 
 >
-
-
 
 
 
@@ -232,23 +170,17 @@ v-model="login.password"
 
 
 
-
-
-
 <button
 
-class="btn btn-success w-100 mt-3"
+class="btn btn-success mt-3 w-100"
 
 @click="loginUser"
 
 >
 
-Se connecter
+Connexion
 
 </button>
-
-
-
 
 
 
@@ -267,8 +199,6 @@ Créer un compte
 
 
 
-
-
 </section>
 
 
@@ -279,18 +209,17 @@ Créer un compte
 
 
 
-<!-- ======================
+
+<!-- =========================
 REGISTER
-====================== -->
+========================= -->
 
 
 <section
 
 v-if="page==='register'"
 
-class="auth-box">
-
-
+class="auth-box container mt-5">
 
 
 
@@ -301,18 +230,15 @@ class="auth-box">
 
 
 
-
-
 <input
 
-class="form-control"
+class="form-control mt-3"
 
 placeholder="Nom"
 
 v-model="register.name"
 
 >
-
 
 
 
@@ -327,8 +253,6 @@ placeholder="Email"
 v-model="register.email"
 
 >
-
-
 
 
 
@@ -349,11 +273,9 @@ v-model="register.password"
 
 
 
-
-
 <button
 
-class="btn btn-success w-100 mt-3"
+class="btn btn-success mt-3 w-100"
 
 @click="registerUser"
 
@@ -362,8 +284,6 @@ class="btn btn-success w-100 mt-3"
 Créer mon compte
 
 </button>
-
-
 
 
 
@@ -377,9 +297,11 @@ Créer mon compte
 
 
 
-<!-- ======================
+
+
+<!-- =========================
 HOME
-====================== -->
+========================= -->
 
 
 <section
@@ -387,10 +309,6 @@ HOME
 v-if="page==='home'"
 
 class="container mt-5">
-
-
-
-
 
 
 <h1>
@@ -401,11 +319,9 @@ Bienvenue sur MusicHub 🎵
 
 
 
-
-
 <p>
 
-Découvre tes albums, artistes et musiques préférées.
+Découvre tes artistes et albums préférés.
 
 </p>
 
@@ -413,24 +329,7 @@ Découvre tes albums, artistes et musiques préférées.
 
 
 
-
-
-<h2 class="mt-5">
-
-🔥 Albums populaires
-
-</h2>
-
-
-
-
-
-
-
-
 <div class="row">
-
-
 
 
 
@@ -447,11 +346,7 @@ class="col-md-4 mt-4"
 
 
 
-
-
 <div class="album-card">
-
-
 
 
 
@@ -463,10 +358,6 @@ class="col-md-4 mt-4"
 
 
 
-
-
-
-
 <h3>
 
 {{album.title}}
@@ -475,18 +366,11 @@ class="col-md-4 mt-4"
 
 
 
-
-
-
-
 <p>
 
 {{album.artist}}
 
 </p>
-
-
-
 
 
 
@@ -507,6 +391,7 @@ Voir album
 
 
 
+</div>
 
 
 
@@ -515,29 +400,16 @@ Voir album
 
 
 
-
-
-
 </div>
-
-
-
-
-
-
-</div>
-
-
-
 
 
 
 
 </section>
 
-<!-- ======================
+<!-- =========================
 ALBUMS
-====================== -->
+========================= -->
 
 
 <section
@@ -549,17 +421,14 @@ class="container mt-5">
 
 <h1>
 
-💿 Tous les albums
+💿 Albums
 
 </h1>
 
 
 
 
-
 <div class="row">
-
-
 
 
 
@@ -576,11 +445,7 @@ class="col-md-4 mt-4"
 
 
 
-
-
 <div class="album-card">
-
-
 
 
 
@@ -592,12 +457,7 @@ class="col-md-4 mt-4"
 
 
 
-
-
-
 <div class="p-3">
-
-
 
 
 
@@ -606,8 +466,6 @@ class="col-md-4 mt-4"
 {{album.title}}
 
 </h3>
-
-
 
 
 
@@ -622,15 +480,17 @@ class="col-md-4 mt-4"
 
 
 
-
 <button
+
 class="btn btn-danger"
-@click="handleFavorite(selectedAlbum)">
-❤️ Ajouter aux favoris
+
+@click="handleFavorite(album)"
+
+>
+
+❤️ Favori
+
 </button>
-
-
-
 
 
 
@@ -644,13 +504,14 @@ class="btn btn-success ms-2"
 
 >
 
-🎵 Voir
+🎵 Ouvrir
 
 </button>
 
 
 
 
+</div>
 
 
 
@@ -659,26 +520,11 @@ class="btn btn-success ms-2"
 
 
 
-
-
-
 </div>
 
 
 
-
-
-
 </div>
-
-
-
-
-
-
-</div>
-
-
 
 
 
@@ -693,9 +539,9 @@ class="btn btn-success ms-2"
 
 
 
-<!-- ======================
+<!-- =========================
 ALBUM DETAIL
-====================== -->
+========================= -->
 
 
 <section
@@ -703,8 +549,6 @@ ALBUM DETAIL
 v-if="page==='albumDetail'"
 
 class="container mt-5">
-
-
 
 
 
@@ -736,11 +580,7 @@ class="btn btn-secondary mb-4"
 
 
 
-
-
 <div class="col-md-5">
-
-
 
 
 
@@ -748,12 +588,9 @@ class="btn btn-secondary mb-4"
 
 :src="selectedAlbum.image"
 
-class="img-fluid"
+class="img-fluid rounded"
 
 >
-
-
-
 
 
 
@@ -764,10 +601,7 @@ class="img-fluid"
 
 
 
-
 <div class="col-md-7">
-
-
 
 
 
@@ -776,9 +610,6 @@ class="img-fluid"
 {{selectedAlbum.title}}
 
 </h1>
-
-
-
 
 
 
@@ -793,16 +624,11 @@ class="img-fluid"
 
 
 
-
-
 <p>
 
 {{selectedAlbum.description}}
 
 </p>
-
-
-
 
 
 
@@ -823,15 +649,7 @@ class="btn btn-danger"
 
 
 
-
-
-
 </div>
-
-
-
-
-
 
 
 
@@ -857,7 +675,6 @@ class="btn btn-danger"
 
 
 
-
 <div
 
 v-for="(track,index) in selectedAlbum.tracks"
@@ -873,9 +690,7 @@ class="track-item"
 
 
 
-
 <div>
-
 
 
 
@@ -888,10 +703,6 @@ class="track-item"
 
 
 
-
-
-
-
 <p>
 
 {{track.artist}}
@@ -900,13 +711,7 @@ class="track-item"
 
 
 
-
-
-
-
 </div>
-
-
 
 
 
@@ -945,7 +750,6 @@ class="btn btn-success"
 
 
 
-
 </section>
 
 
@@ -956,24 +760,22 @@ class="btn btn-success"
 
 
 
-<!-- ======================
-HISTORIQUE
-====================== -->
+<!-- =========================
+FAVORITES PREVIEW
+========================= -->
 
 
 <section
 
-v-if="page==='history'"
+v-if="page==='favorites'"
 
 class="container mt-5">
 
 
 
-
-
 <h1>
 
-🕘 Historique
+❤️ Mes favoris
 
 </h1>
 
@@ -982,10 +784,9 @@ class="container mt-5">
 
 
 
-
 <div
 
-v-if="currentUser && currentUser.history.length"
+v-if="favorites.length"
 
 >
 
@@ -993,13 +794,13 @@ v-if="currentUser && currentUser.history.length"
 
 
 
-
-
 <div
 
-v-for="song in currentUser.history"
+v-for="album in favorites"
 
-class="track-item"
+:key="album.id"
+
+class="favorite-card"
 
 >
 
@@ -1007,16 +808,20 @@ class="track-item"
 
 
 
+<h3>
+
+{{album.title}}
+
+</h3>
 
 
-<h4>
-
-{{song.title}}
-
-</h4>
 
 
+<p>
 
+{{album.artist}}
+
+</p>
 
 
 
@@ -1026,11 +831,27 @@ class="track-item"
 
 class="btn btn-success"
 
-@click="playMusic(song)"
+@click="openAlbum(album)"
 
 >
 
-▶️
+Ouvrir
+
+</button>
+
+
+
+
+
+<button
+
+class="btn btn-danger ms-2"
+
+@click="handleFavorite(album)"
+
+>
+
+Retirer
 
 </button>
 
@@ -1056,11 +877,9 @@ class="btn btn-success"
 
 
 
-
-
 <p v-else>
 
-Aucun historique.
+Aucun favori pour le moment.
 
 </p>
 
@@ -1071,11 +890,9 @@ Aucun historique.
 
 </section>
 
-
-
-<!-- ======================
+<!-- =========================
 ARTISTS
-====================== -->
+========================= -->
 
 
 <section
@@ -1116,6 +933,7 @@ class="col-md-4 mt-4"
 
 
 
+
 <div class="artist-card">
 
 
@@ -1127,7 +945,6 @@ class="col-md-4 mt-4"
 :src="artist.image"
 
 >
-
 
 
 
@@ -1153,13 +970,11 @@ class="col-md-4 mt-4"
 
 
 
-
 <p>
 
 {{artist.genre}}
 
 </p>
-
 
 
 
@@ -1192,7 +1007,6 @@ Voir artiste
 
 
 
-
 </div>
 
 
@@ -1201,6 +1015,7 @@ Voir artiste
 
 
 </div>
+
 
 
 
@@ -1224,9 +1039,9 @@ Voir artiste
 
 
 
-<!-- ======================
+<!-- =========================
 ARTIST DETAIL
-====================== -->
+========================= -->
 
 
 <section
@@ -1264,7 +1079,6 @@ class="btn btn-secondary"
 
 
 
-
 <img
 
 :src="selectedArtist.image"
@@ -1277,13 +1091,11 @@ class="btn btn-secondary"
 
 
 
-
 <h1>
 
 {{selectedArtist.name}}
 
 </h1>
-
 
 
 
@@ -1311,111 +1123,6 @@ class="btn btn-secondary"
 
 
 
-<h2 class="mt-5">
-
-💿 Albums
-
-</h2>
-
-
-
-
-
-
-
-<div class="row">
-
-
-
-
-
-
-<div
-
-v-for="album in artistAlbums"
-
-:key="album.id"
-
-class="col-md-4 mt-4"
-
->
-
-
-
-
-
-
-<div class="album-card">
-
-
-
-
-
-
-<img
-
-:src="album.image"
-
->
-
-
-
-
-
-
-
-<h3>
-
-{{album.title}}
-
-</h3>
-
-
-
-
-
-
-
-
-<button
-
-class="btn btn-success"
-
-@click="openAlbum(album)"
-
->
-
-Voir
-
-</button>
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
 
 </section>
 
@@ -1427,165 +1134,9 @@ Voir
 
 
 
-<!-- ======================
-FAVORITES
-====================== -->
-
-
-<section
-
-v-if="page==='favorites'"
-
-class="container mt-5">
-
-
-
-
-
-<h1>
-
-❤️ Mes favoris
-
-</h1>
-
-
-
-
-
-
-
-<div
-
-v-if="favorites.length>0"
-
->
-
-
-
-
-
-
-
-<div
-
-v-for="album in favorites"
-
-:key="album.id"
-
-class="favorite-card"
-
->
-
-
-
-
-
-
-<h3>
-
-{{album.title}}
-
-</h3>
-
-
-
-
-
-
-
-<p>
-
-{{album.artist}}
-
-</p>
-
-
-
-
-
-
-
-
-<button
-
-class="btn btn-success"
-
-@click="openAlbum(album)"
-
->
-
-🎵 Ouvrir
-
-</button>
-
-
-
-
-
-
-
-
-<button
-
-class="btn btn-danger ms-2"
-
-@click="handleFavorite(album)"
-
->
-
-❌ Retirer
-
-</button>
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-<p v-else>
-
-Aucun favori.
-
-</p>
-
-
-
-
-
-
-
-</section>
-
-
-
-
-
-
-
-
-
-<!-- ======================
+<!-- =========================
 PROFILE
-====================== -->
+========================= -->
 
 
 <section
@@ -1593,7 +1144,6 @@ PROFILE
 v-if="page==='profile'"
 
 class="container mt-5">
-
 
 
 
@@ -1618,7 +1168,6 @@ v-if="currentUser"
 class="profile-advanced"
 
 >
-
 
 
 
@@ -1650,15 +1199,11 @@ class="profile-advanced"
 
 
 
-<input
+<h3>
 
-class="form-control"
+Mes informations
 
-v-model="currentUser.name"
-
-placeholder="Nom"
-
->
+</h3>
 
 
 
@@ -1668,11 +1213,11 @@ placeholder="Nom"
 
 <textarea
 
-class="form-control mt-3"
+class="form-control"
 
 v-model="currentUser.bio"
 
-placeholder="Bio"
+placeholder="Ma bio"
 
 ></textarea>
 
@@ -1708,6 +1253,39 @@ Sauvegarder
 
 
 
+<div v-else>
+
+
+
+<p>
+
+Connecte-toi pour voir ton profil.
+
+</p>
+
+
+
+<button
+
+class="btn btn-success"
+
+@click="page='login'"
+
+>
+
+Connexion
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
 
 </section>
 
@@ -1719,9 +1297,9 @@ Sauvegarder
 
 
 
-<!-- ======================
+<!-- =========================
 SEARCH
-====================== -->
+========================= -->
 
 
 <section
@@ -1729,7 +1307,6 @@ SEARCH
 v-if="page==='search'"
 
 class="container mt-5">
-
 
 
 
@@ -1752,9 +1329,9 @@ class="container mt-5">
 
 class="form-control"
 
-placeholder="Rechercher..."
+placeholder="Rechercher un album..."
 
-v-model="globalSearch"
+v-model="searchText"
 
 >
 
@@ -1766,26 +1343,13 @@ v-model="globalSearch"
 
 
 
-<h2 class="mt-4">
-
-Albums
-
-</h2>
-
-
-
-
-
-
-
-
 <div
 
-v-for="album in searchAlbums"
+v-for="album in searchResults"
 
 :key="album.id"
 
-class="search-result"
+class="search-result mt-3"
 
 >
 
@@ -1806,14 +1370,11 @@ class="search-result"
 
 
 
-
-
 <p>
 
 {{album.artist}}
 
 </p>
-
 
 
 
@@ -1828,7 +1389,7 @@ class="btn btn-success"
 
 >
 
-Ouvrir
+Voir
 
 </button>
 
@@ -1846,6 +1407,7 @@ Ouvrir
 
 
 
+
 </section>
 
 
@@ -1856,9 +1418,9 @@ Ouvrir
 
 
 
-<!-- ======================
+<!-- =========================
 RECOMMENDATIONS
-====================== -->
+========================= -->
 
 
 <section
@@ -1896,7 +1458,7 @@ v-for="album in recommendedAlbums"
 
 :key="album.id"
 
-class="col-md-4"
+class="col-md-4 mt-4"
 
 >
 
@@ -1922,12 +1484,12 @@ class="col-md-4"
 
 
 
-
 <h3>
 
 {{album.title}}
 
 </h3>
+
 
 
 
@@ -1942,10 +1504,9 @@ class="btn btn-success"
 
 >
 
-Ecouter
+Écouter
 
 </button>
-
 
 
 
@@ -1977,11 +1538,9 @@ Ecouter
 
 </section>
 
-
-
-<!-- ======================
+<!-- =========================
 AUDIO PLAYER
-====================== -->
+========================= -->
 
 
 <div
@@ -1991,7 +1550,6 @@ v-if="showPlayer && currentTrack"
 class="music-player"
 
 >
-
 
 
 
@@ -2030,7 +1588,6 @@ type="audio/mp3"
 
 
 
-
 <div class="track-info">
 
 
@@ -2060,7 +1617,6 @@ type="audio/mp3"
 
 
 
-
 </div>
 
 
@@ -2083,7 +1639,6 @@ class="btn btn-success"
 
 
 {{playing ? "⏸ Pause" : "▶️ Play"}}
-
 
 
 
@@ -2131,7 +1686,6 @@ class="btn btn-outline-light"
 
 
 
-
 <input
 
 type="range"
@@ -2151,20 +1705,8 @@ v-model="progress"
 
 
 
-
-
-<span>
-
-{{currentTime}} / {{duration}}
-
-</span>
-
-
-
-
-
-
 </div>
+
 
 
 
@@ -2182,9 +1724,12 @@ v-model="progress"
 
 
 
-<!-- ======================
+
+
+<!-- =========================
 SCRIPTS
-====================== -->
+========================= -->
+
 
 
 <script src="app.js"></script>
