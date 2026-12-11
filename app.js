@@ -870,7 +870,7 @@ this.page="home";
 
 handleFavorite(album){
 
-
+alert("bouton favori détecté");
 
 if(!this.currentUser){
 
