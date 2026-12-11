@@ -295,7 +295,7 @@ audio:"audio/meltdown.mp3"
     title:"GUTS",
     artist:"Olivia Rodrigo",
     genre:"Pop",
-    cover:"images/Olivia-Rodrigo-Guts.webp",
+    image:"images/Olivia-Rodrigo-Guts.webp",
     tracks:[
         {
             title:"vampire",
