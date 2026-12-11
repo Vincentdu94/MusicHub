@@ -13,41 +13,54 @@ box-sizing:border-box;
 
 
 
+
+
 body{
 
 
 margin:0;
 
-padding-bottom:120px;
-
-background:#121212;
+background:#0b0b0b;
 
 color:white;
 
 font-family:Arial, Helvetica, sans-serif;
 
+padding-bottom:120px;
+
 
 }
+
+
+
 
 
 
 h1,h2,h3,h4,h5{
 
 
-font-weight:700;
+color:white;
 
 
 }
+
+
+
+
 
 
 
 p{
 
 
-color:#b3b3b3;
+color:#bdbdbd;
 
 
 }
+
+
+
+
 
 
 
@@ -61,20 +74,16 @@ NAVBAR
 .navbar{
 
 
-background:#000!important;
+background:#050505 !important;
+
+border-bottom:1px solid #222;
 
 padding:20px;
 
-position:sticky;
-
-top:0;
-
-z-index:1000;
-
-box-shadow:0 5px 25px rgba(0,0,0,.7);
-
 
 }
+
+
 
 
 
@@ -83,31 +92,30 @@ box-shadow:0 5px 25px rgba(0,0,0,.7);
 .navbar h2{
 
 
-color:#1db954;
-
 font-size:32px;
 
+font-weight:bold;
+
+color:#1db954;
+
+
+}
+
+
+
+
+
+
+
+.nav-buttons button{
+
+
+border-radius:20px;
+
 
 }
 
 
-
-
-
-
-.nav-buttons{
-
-
-display:flex;
-
-gap:10px;
-
-flex-wrap:wrap;
-
-align-items:center;
-
-
-}
 
 
 
@@ -123,23 +131,16 @@ BUTTONS
 .btn{
 
 
-border-radius:25px;
+border-radius:20px;
 
-transition:.3s;
-
-
-}
-
-
-
-
-.btn:hover{
-
-
-transform:scale(1.05);
+font-weight:bold;
 
 
 }
+
+
+
+
 
 
 
@@ -161,7 +162,7 @@ border:none;
 .btn-success:hover{
 
 
-background:#17a84b;
+background:#17a44b;
 
 
 }
@@ -172,23 +173,42 @@ background:#17a84b;
 
 
 
+
+
 /* =========================
-AUTH LOGIN REGISTER
+CONTAINERS
+========================= */
+
+
+.container{
+
+
+max-width:1200px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+AUTH
 ========================= */
 
 
 .auth-box{
 
 
-width:90%;
-
 max-width:450px;
 
-margin:80px auto;
+background:#181818;
 
 padding:40px;
-
-background:#181818;
 
 border-radius:30px;
 
@@ -202,33 +222,27 @@ box-shadow:0 10px 40px rgba(0,0,0,.6);
 
 
 
-.auth-box h2{
+.auth-box input{
 
 
-text-align:center;
-
-margin-bottom:30px;
-
-
-}
-
-
-
-
-
-
-.form-control{
-
-
-background:#242424;
+background:#222;
 
 border:none;
 
 color:white;
 
-padding:15px;
 
-border-radius:15px;
+}
+
+
+
+
+
+
+.auth-box input::placeholder{
+
+
+color:#999;
 
 
 }
@@ -237,19 +251,24 @@ border-radius:15px;
 
 
 
-.form-control:focus{
 
 
-background:#242424;
+.auth-box input:focus{
+
+
+background:#252525;
 
 color:white;
 
-border:1px solid #1db954;
-
-box-shadow:none;
+box-shadow:0 0 0 2px #1db954;
 
 
 }
+
+
+
+
+
 
 
 
@@ -270,12 +289,15 @@ overflow:hidden;
 
 height:100%;
 
-box-shadow:0 10px 30px rgba(0,0,0,.5);
+padding-bottom:20px;
 
 transition:.3s;
 
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+
 
 }
+
 
 
 
@@ -290,7 +312,6 @@ background:#202020;
 
 
 }
-
 
 
 
@@ -314,10 +335,15 @@ object-fit:cover;
 
 
 
-.album-card h3{
+.album-card h3,
 
 
-margin-top:15px;
+.album-card p{
+
+
+padding-left:20px;
+
+padding-right:20px;
 
 
 }
@@ -325,6 +351,15 @@ margin-top:15px;
 
 
 
+.album-card button{
+
+
+margin-left:20px;
+
+
+}
+
+}
 
 
 
@@ -356,8 +391,13 @@ box-shadow:0 10px 40px rgba(0,0,0,.6);
 
 border-radius:25px;
 
+max-height:450px;
+
+object-fit:cover;
+
 
 }
+
 
 
 
@@ -366,10 +406,12 @@ border-radius:25px;
 .album-detail h1{
 
 
-font-size:50px;
+font-size:45px;
 
 
 }
+
+
 
 
 
@@ -387,9 +429,9 @@ TRACKLIST
 
 background:#181818;
 
-border-radius:20px;
-
 padding:20px;
+
+border-radius:20px;
 
 margin-bottom:15px;
 
@@ -408,15 +450,17 @@ transition:.3s;
 
 
 
+
 .track-item:hover{
 
 
-background:#242424;
+background:#252525;
 
 transform:translateX(8px);
 
 
 }
+
 
 
 
@@ -452,14 +496,16 @@ border-radius:30px;
 
 overflow:hidden;
 
-height:100%;
-
 transition:.3s;
+
+height:100%;
 
 box-shadow:0 10px 30px rgba(0,0,0,.5);
 
 
 }
+
+
 
 
 
@@ -477,6 +523,8 @@ transform:translateY(-10px);
 
 
 
+
+
 .artist-card img{
 
 
@@ -485,6 +533,36 @@ width:100%;
 height:300px;
 
 object-fit:cover;
+
+
+}
+
+
+
+
+
+
+.artist-card h3,
+
+.artist-card p{
+
+
+padding-left:20px;
+
+padding-right:20px;
+
+
+}
+
+
+
+
+
+
+.artist-card button{
+
+
+margin:20px;
 
 
 }
@@ -520,6 +598,7 @@ text-align:center;
 
 
 
+
 .artist-profile img{
 
 
@@ -535,6 +614,7 @@ box-shadow:0 0 30px #1db954;
 
 
 }
+
 
 
 
@@ -573,8 +653,24 @@ border-radius:25px;
 
 margin-bottom:20px;
 
+box-shadow:0 5px 25px rgba(0,0,0,.5);
+
 
 }
+
+
+
+
+
+
+.favorite-card:hover{
+
+
+background:#222;
+
+
+}
+
 
 
 
@@ -597,7 +693,7 @@ padding:40px;
 
 border-radius:35px;
 
-box-shadow:0 10px 40px rgba(0,0,0,.5);
+box-shadow:0 10px 40px rgba(0,0,0,.6);
 
 
 }
@@ -606,14 +702,58 @@ box-shadow:0 10px 40px rgba(0,0,0,.5);
 
 
 
-.profile-advanced h2{
+.profile-advanced textarea{
 
 
-color:#1db954;
+background:#222;
+
+border:none;
+
+color:white;
+
+min-height:150px;
 
 
 }
 
+
+
+
+
+
+
+
+
+/* =========================
+SEARCH
+========================= */
+
+
+.search-result{
+
+
+background:#181818;
+
+padding:25px;
+
+border-radius:25px;
+
+margin-top:15px;
+
+
+}
+
+
+
+
+
+.search-result:hover{
+
+
+background:#222;
+
+
+}
 
 
 
@@ -634,6 +774,8 @@ left:0;
 width:100%;
 
 background:#181818;
+
+border-top:1px solid #333;
 
 padding:18px 35px;
 
@@ -656,6 +798,7 @@ box-shadow:0 -5px 30px rgba(0,0,0,.8);
 
 
 
+
 .track-info{
 
 
@@ -663,6 +806,7 @@ min-width:220px;
 
 
 }
+
 
 
 
@@ -684,10 +828,11 @@ font-size:18px;
 
 
 
+
 .track-info p{
 
 
-margin:5px 0 0;
+margin:5px 0;
 
 
 }
@@ -713,15 +858,14 @@ cursor:pointer;
 
 
 
-
 .music-player input[type="range"]::-webkit-slider-thumb{
 
 
 appearance:none;
 
-width:16px;
+width:15px;
 
-height:16px;
+height:15px;
 
 border-radius:50%;
 
@@ -738,36 +882,8 @@ background:#1db954;
 
 
 
-
 /* =========================
-SEARCH
-========================= */
-
-
-.search-result{
-
-
-background:#181818;
-
-padding:25px;
-
-border-radius:25px;
-
-margin-bottom:20px;
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =========================
-ANIMATION
+ANIMATIONS
 ========================= */
 
 
@@ -781,10 +897,12 @@ ANIMATION
 
 .artist-profile,
 
+.favorite-card,
+
 .auth-box{
 
 
-animation:fadeIn .4s ease;
+animation:fade .4s ease;
 
 
 }
@@ -793,8 +911,7 @@ animation:fadeIn .4s ease;
 
 
 
-
-@keyframes fadeIn{
+@keyframes fade{
 
 
 from{
@@ -806,6 +923,7 @@ transform:translateY(20px);
 
 
 }
+
 
 
 
@@ -847,10 +965,12 @@ width:10px;
 
 
 
+
+
 ::-webkit-scrollbar-track{
 
 
-background:#121212;
+background:#0b0b0b;
 
 
 }
@@ -888,10 +1008,30 @@ RESPONSIVE
 
 
 
+.navbar .container-fluid{
+
+
+flex-direction:column;
+
+gap:20px;
+
+
+}
+
+
+
+
+
+
+
 .nav-buttons{
 
 
 justify-content:center;
+
+display:flex;
+
+flex-wrap:wrap;
 
 
 }
@@ -932,20 +1072,6 @@ padding:15px;
 
 
 
-.track-info{
-
-
-text-align:center;
-
-
-}
-
-
-
-
-
-
-
 .music-player input[type="range"]{
 
 
@@ -957,7 +1083,6 @@ width:90%;
 
 
 }
-
 
 
 
@@ -984,20 +1109,6 @@ height:220px;
 
 
 
-.auth-box{
-
-
-margin:30px auto;
-
-padding:25px;
-
-
-}
-
-
-
-
-
 
 
 .track-item{
@@ -1016,12 +1127,28 @@ text-align:center;
 
 
 
+
+
 .artist-profile img{
 
 
 width:160px;
 
 height:160px;
+
+
+}
+
+
+
+
+
+
+
+.music-player{
+
+
+font-size:14px;
 
 
 }
