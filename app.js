@@ -781,8 +781,10 @@ this.users.push(user);
 
 
 
-
-this.currentUser=user;
+this.currentUser = this.users.find(
+    u => u.email === this.login.email &&
+         u.password === this.login.password
+);
 
 
 
@@ -930,120 +932,39 @@ this.page="home";
 
 handleFavorite(album){
 
-console.log("Current user :", this.currentUser);
-console.log("Favorites :", this.currentUser.favorites);
-console.log("Album :", album);
+    if(!this.currentUser){
+        alert("Connecte-toi pour ajouter un favori");
+        return;
+    }
 
+    if(!this.currentUser.favorites){
+        this.currentUser.favorites = [];
+    }
 
+    const index = this.currentUser.favorites.findIndex(
+        fav => fav.id === album.id
+    );
 
+    if(index === -1){
+        this.currentUser.favorites.push(album);
+    }else{
+        this.currentUser.favorites.splice(index,1);
+    }
 
-if(!this.currentUser){
+    // mettre à jour le tableau users
+    const userIndex = this.users.findIndex(
+        u => u.email === this.currentUser.email
+    );
 
+    if(userIndex !== -1){
+        this.users[userIndex] = this.currentUser;
+    }
 
+    localStorage.setItem("users", JSON.stringify(this.users));
+    localStorage.setItem("currentUser", JSON.stringify(this.currentUser));
 
-alert("Connecte-toi pour ajouter un favori");
-
-
-
-return;
-
-
-
+    console.log(this.currentUser.favorites);
 }
-
-
-
-
-
-
-
-if(!this.currentUser.favorites){
-
-
-
-this.currentUser.favorites=[];
-
-
-
-}
-
-
-
-
-
-
-
-
-let index=this.currentUser.favorites.findIndex(
-
-
-
-fav=>fav.id===album.id
-
-
-
-);
-
-
-
-
-
-
-
-
-if(index>=0){
-
-
-
-this.currentUser.favorites.splice(index,1);
-
-
-
-}
-
-else{
-
-
-
-this.currentUser.favorites.push({
-
-
-
-id:album.id,
-
-title:album.title,
-
-artist:album.artist,
-
-image:album.image,
-
-genre:album.genre,
-
-description:album.description,
-
-tracks:album.tracks
-
-
-
-});
-
-
-
-}
-
-
-
-
-
-
-this.saveUser();
-
-
-
-
-
-},
-
 
 
 
