@@ -1,19 +1,31 @@
+
+// =========================
+// CREATION VUE
+// =========================
+
+
 const { createApp } = Vue;
+
+
 
 
 createApp({
 
 
+
+// =========================
+// DATA
+// =========================
+
+
 data(){
 
 
-return{
+return {
 
 
-// =====================
-// NAVIGATION
-// =====================
 
+// PAGE ACTUELLE
 
 page:"home",
 
@@ -21,18 +33,21 @@ page:"home",
 
 
 
-// =====================
-// USER
-// =====================
 
-
-currentUser:null,
+// USERS
 
 
 users:[],
 
 
+currentUser:null,
 
+
+
+
+
+
+// LOGIN
 
 
 login:{
@@ -40,6 +55,7 @@ login:{
 
 email:"",
 
+
 password:""
 
 
@@ -47,6 +63,10 @@ password:""
 
 
 
+
+
+
+// REGISTER
 
 
 register:{
@@ -54,7 +74,9 @@ register:{
 
 name:"",
 
+
 email:"",
+
 
 password:""
 
@@ -66,25 +88,13 @@ password:""
 
 
 
-// =====================
-// SEARCH
-// =====================
 
-
-globalSearch:"",
-
-
-
-
-
-
-
-// =====================
-// ALBUM DETAIL
-// =====================
+// ALBUMS SELECTION
 
 
 selectedAlbum:null,
+
+
 
 selectedArtist:null,
 
@@ -94,14 +104,24 @@ selectedArtist:null,
 
 
 
-// =====================
-// PLAYER
-// =====================
+// SEARCH
+
+
+searchText:"",
+
+
+
+
+
+
+// MUSIQUE
 
 
 currentTrack:null,
 
+
 showPlayer:false,
+
 
 playing:false,
 
@@ -116,17 +136,25 @@ duration:"0:00",
 
 
 
+
+
+
 playlist:[],
 
 
+currentIndex:0,
 
 
 
 
 
-// =====================
-// ALBUMS
-// =====================
+
+
+
+// =========================
+// ALBUM DATA
+// =========================
+
 
 
 albums:[
@@ -148,13 +176,10 @@ artist:"The Weeknd",
 genre:"Pop",
 
 
-image:"https://picsum.photos/400/400?1",
+description:"Album After Hours.",
 
 
-description:"Album The Weeknd.",
-
-
-
+image:"https://i.scdn.co/image/ab67616d0000b273efb1e6c1c8b8d6f1e2f6c5d2",
 
 
 tracks:[
@@ -169,7 +194,7 @@ title:"Blinding Lights",
 artist:"The Weeknd",
 
 
-audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+audio:"audio/blinding.mp3"
 
 
 },
@@ -185,7 +210,7 @@ title:"Save Your Tears",
 artist:"The Weeknd",
 
 
-audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+audio:"audio/save.mp3"
 
 
 }
@@ -197,7 +222,6 @@ audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
 
 
 },
-
 
 
 
@@ -211,38 +235,35 @@ audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
 id:2,
 
 
-title:"DAMN.",
+title:"UTOPIA",
 
 
-artist:"Kendrick Lamar",
+artist:"Travis Scott",
 
 
 genre:"Rap",
 
 
-image:"https://picsum.photos/400/400?2",
+description:"Album UTOPIA.",
 
 
-description:"Album Kendrick Lamar.",
-
-
-
-
+image:"https://i.scdn.co/image/ab67616d0000b2737d4a8d8c4b3f8e7e5f7a1c9d",
 
 
 tracks:[
 
 
+
 {
 
 
-title:"DNA.",
+title:"FE!N",
 
 
-artist:"Kendrick Lamar",
+artist:"Travis Scott",
 
 
-audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+audio:"audio/fein.mp3"
 
 
 },
@@ -252,13 +273,13 @@ audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
 {
 
 
-title:"HUMBLE.",
+title:"MELTDOWN",
 
 
-artist:"Kendrick Lamar",
+artist:"Travis Scott",
 
 
-audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+audio:"audio/meltdown.mp3"
 
 
 }
@@ -268,65 +289,10 @@ audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
 ]
 
 
-
-},
-
-
-
-
-
-
-
-
-{
-
-
-id:3,
-
-
-title:"Astroworld",
-
-
-artist:"Travis Scott",
-
-
-genre:"Rap",
-
-
-image:"https://picsum.photos/400/400?3",
-
-
-description:"Album Travis Scott.",
-
-
-
-
-
-
-tracks:[
-
-
-{
-
-
-title:"STARGAZING",
-
-
-artist:"Travis Scott",
-
-
-audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
-
-
 }
 
 
 
-]
-
-
-
-}
 
 
 
@@ -338,9 +304,10 @@ audio:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
 
 
 
-// =====================
+// =========================
 // ARTISTS
-// =====================
+// =========================
+
 
 
 artists:[
@@ -353,35 +320,15 @@ artists:[
 name:"The Weeknd",
 
 
-genre:"Pop",
+genre:"Pop / R&B",
 
 
-image:"https://picsum.photos/500/500?10",
+bio:"Artiste canadien.",
 
 
-bio:"Artiste canadien."
-
-},
-
-
-
-
-{
-
-
-name:"Kendrick Lamar",
-
-
-genre:"Rap",
-
-
-image:"https://picsum.photos/500/500?11",
-
-
-bio:"Rappeur américain."
+image:"https://i.scdn.co/image/ab6761610000e5eb"
 
 },
-
 
 
 
@@ -395,28 +342,20 @@ name:"Travis Scott",
 genre:"Rap",
 
 
-image:"https://picsum.photos/500/500?12",
+bio:"Rappeur américain.",
 
 
-bio:"Rappeur américain."
+image:"https://i.scdn.co/image/ab6761610000e5eb"
 
 }
 
 
 
-],
+
+]
 
 
 
-
-
-
-
-
-favorites:[],
-
-
-history:[]
 
 
 
@@ -429,13 +368,66 @@ history:[]
 
 
 
+
+
+// =========================
+// CREATION
+// =========================
+
+
+created(){
+
+
+
+const savedUsers = localStorage.getItem("users");
+
+
+
+if(savedUsers){
+
+
+this.users=JSON.parse(savedUsers);
+
+
+}
+
+
+
+
+
+
+const savedUser = localStorage.getItem("currentUser");
+
+
+
+if(savedUser){
+
+
+this.currentUser=JSON.parse(savedUser);
+
+
+}
+
+
+
+
+
+},
+
+
+
+// =========================
+// COMPUTED
+// =========================
+
+
 computed:{
 
 
 
-// =====================
+// =========================
 // FAVORITES
-// =====================
+// =========================
 
 
 favorites(){
@@ -463,100 +455,42 @@ return this.currentUser.favorites || [];
 
 
 
-// =====================
-// SEARCH ALBUMS
-// =====================
+// =========================
+// SEARCH
+// =========================
 
 
-searchAlbums(){
-
-
-
-if(this.globalSearch===""){
+searchResults(){
 
 
 
-return this.albums;
+if(!this.searchText){
 
 
+return [];
 
 }
 
 
 
-
-
-let text=this.globalSearch.toLowerCase();
-
+return this.albums.filter(album =>
 
 
 
+album.title
+.toLowerCase()
+.includes(
+this.searchText.toLowerCase()
+)
 
 
-
-return this.albums.filter(album=>
-
-
-
-
-album.title.toLowerCase().includes(text)
 
 ||
-
-album.artist.toLowerCase().includes(text)
-
-
-
-);
-
-
-
-
-
-},
-
-
-
-
-
-
-
-// =====================
-// SEARCH ARTISTS
-// =====================
-
-
-searchArtists(){
-
-
-
-if(this.globalSearch===""){
-
-
-
-return this.artists;
-
-
-
-}
-
-
-
-
-
-let text=this.globalSearch.toLowerCase();
-
-
-
-
-
-
-
-return this.artists.filter(artist=>
-
-
-
-artist.name.toLowerCase().includes(text)
+album.artist
+.toLowerCase()
+.includes(
+this.searchText.toLowerCase()
+)
 
 
 
@@ -572,9 +506,31 @@ artist.name.toLowerCase().includes(text)
 
 
 
-// =====================
+
+// =========================
+// RECOMMENDATIONS
+// =========================
+
+
+recommendedAlbums(){
+
+
+
+return this.albums.slice(0,2);
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
 // ARTIST ALBUMS
-// =====================
+// =========================
 
 
 artistAlbums(){
@@ -584,22 +540,17 @@ artistAlbums(){
 if(!this.selectedArtist){
 
 
-
 return [];
-
-
 
 }
 
 
 
-
-
-return this.albums.filter(album=>
+return this.albums.filter(album =>
 
 
 
-album.artist===this.selectedArtist.name
+album.artist === this.selectedArtist.name
 
 
 
@@ -607,27 +558,6 @@ album.artist===this.selectedArtist.name
 
 
 
-},
-
-
-
-
-
-
-
-// =====================
-// RECOMMENDATIONS
-// =====================
-
-
-recommendedAlbums(){
-
-
-
-return this.albums;
-
-
-
 }
 
 
@@ -638,6 +568,13 @@ return this.albums;
 
 
 
+
+
+
+
+// =========================
+// METHODS
+// =========================
 
 
 methods:{
@@ -648,9 +585,9 @@ methods:{
 
 
 
-// =====================
+// =========================
 // SAVE USER
-// =====================
+// =========================
 
 
 saveUser(){
@@ -668,7 +605,6 @@ JSON.stringify(this.users)
 
 
 );
-
 
 
 
@@ -705,37 +641,24 @@ JSON.stringify(this.currentUser)
 
 
 
-// =====================
+// =========================
 // REGISTER
-// =====================
+// =========================
 
 
 registerUser(){
 
 
 
-let exist=this.users.find(
 
 
-user=>user.email===this.register.email
+if(!this.register.email || !this.register.password){
 
 
-);
-
-
-
-
-
-
-if(exist){
-
-
-
-alert("Cet email existe déjà");
+alert("Remplis tous les champs");
 
 
 return;
-
 
 
 }
@@ -745,7 +668,8 @@ return;
 
 
 
-let user={
+
+const user={
 
 
 
@@ -758,17 +682,18 @@ email:this.register.email,
 password:this.register.password,
 
 
-bio:"",
-
-
 favorites:[],
 
 
-history:[]
+history:[],
+
+
+bio:""
 
 
 
 };
+
 
 
 
@@ -781,10 +706,8 @@ this.users.push(user);
 
 
 
-this.currentUser = this.users.find(
-    u => u.email === this.login.email &&
-         u.password === this.login.password
-);
+
+this.currentUser=user;
 
 
 
@@ -796,23 +719,18 @@ this.saveUser();
 
 
 
+
+
+alert("Compte créé");
+
+
+
+
+
+
 this.page="home";
 
 
-
-
-
-this.register={
-
-
-name:"",
-
-email:"",
-
-password:""
-
-
-};
 
 
 
@@ -824,23 +742,30 @@ password:""
 
 
 
-// =====================
+
+
+// =========================
 // LOGIN
-// =====================
+// =========================
 
 
 loginUser(){
 
 
 
-let user=this.users.find(
+
+
+const user=this.users.find(
 
 
 u=>
 
+
 u.email===this.login.email
 
+
 &&
+
 
 u.password===this.login.password
 
@@ -856,15 +781,15 @@ u.password===this.login.password
 if(!user){
 
 
-
 alert("Identifiants incorrects");
 
 
 return;
 
 
-
 }
+
+
 
 
 
@@ -875,11 +800,29 @@ this.currentUser=user;
 
 
 
-this.saveUser();
+
+
+localStorage.setItem(
+
+
+"currentUser",
+
+
+JSON.stringify(user)
+
+
+
+);
+
+
+
+
 
 
 
 this.page="home";
+
+
 
 
 
@@ -891,9 +834,9 @@ this.page="home";
 
 
 
-// =====================
+// =========================
 // LOGOUT
-// =====================
+// =========================
 
 
 logout(){
@@ -904,12 +847,7 @@ this.currentUser=null;
 
 
 
-
-localStorage.removeItem(
-
-"currentUser"
-
-);
+localStorage.removeItem("currentUser");
 
 
 
@@ -925,45 +863,24 @@ this.page="home";
 
 
 
-// =====================
+// =========================
 // FAVORITES
-// =====================
+// =========================
 
 
 handleFavorite(album){
 
-    if(!this.currentUser){
-        alert("Connecte-toi pour ajouter un favori");
-        return;
-    }
 
-    if(!this.currentUser.favorites){
-        this.currentUser.favorites = [];
-    }
 
-    const index = this.currentUser.favorites.findIndex(
-        fav => fav.id === album.id
-    );
+if(!this.currentUser){
 
-    if(index === -1){
-        this.currentUser.favorites.push(album);
-    }else{
-        this.currentUser.favorites.splice(index,1);
-    }
 
-    // mettre à jour le tableau users
-    const userIndex = this.users.findIndex(
-        u => u.email === this.currentUser.email
-    );
+alert("Connecte-toi pour ajouter un favori");
 
-    if(userIndex !== -1){
-        this.users[userIndex] = this.currentUser;
-    }
 
-    localStorage.setItem("users", JSON.stringify(this.users));
-    localStorage.setItem("currentUser", JSON.stringify(this.currentUser));
+return;
 
-    console.log(this.currentUser.favorites);
+
 }
 
 
@@ -971,9 +888,124 @@ handleFavorite(album){
 
 
 
-// =====================
+
+if(!this.currentUser.favorites){
+
+
+
+this.currentUser.favorites=[];
+
+
+}
+
+
+
+
+
+
+
+const index=this.currentUser.favorites.findIndex(
+
+
+fav=>fav.id===album.id
+
+
+);
+
+
+
+
+
+
+
+if(index!==-1){
+
+
+
+this.currentUser.favorites.splice(index,1);
+
+
+
+}else{
+
+
+
+this.currentUser.favorites.push({
+
+
+
+id:album.id,
+
+
+title:album.title,
+
+
+artist:album.artist,
+
+
+image:album.image,
+
+
+description:album.description,
+
+
+tracks:album.tracks
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+const userIndex=this.users.findIndex(
+
+
+u=>u.email===this.currentUser.email
+
+
+);
+
+
+
+
+
+
+
+if(userIndex!==-1){
+
+
+
+this.users[userIndex]=this.currentUser;
+
+
+
+}
+
+
+
+
+
+
+
+this.saveUser();
+
+
+
+},
+
+
+
+
+// =========================
 // OPEN ALBUM
-// =====================
+// =========================
 
 
 openAlbum(album){
@@ -996,9 +1028,9 @@ this.page="albumDetail";
 
 
 
-// =====================
+// =========================
 // OPEN ARTIST
-// =====================
+// =========================
 
 
 openArtist(artist){
@@ -1019,9 +1051,11 @@ this.page="artistDetail";
 
 
 
-// =====================
+
+
+// =========================
 // PLAY MUSIC
-// =====================
+// =========================
 
 
 playMusic(track){
@@ -1036,12 +1070,17 @@ this.showPlayer=true;
 
 
 
+this.playing=true;
 
 
-// création playlist complète
+
+
+
+// création playlist
 
 
 this.playlist=[];
+
 
 
 
@@ -1072,11 +1111,465 @@ this.playlist.push(song);
 
 
 
+this.currentIndex=this.playlist.findIndex(
 
-// historique
+
+song=>song.title===track.title
 
 
-if(this.currentUser){
+);
+
+
+
+
+
+
+
+
+this.$nextTick(()=>{
+
+
+
+if(this.$refs.audio){
+
+
+
+this.$refs.audio.play();
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// PLAY / PAUSE
+// =========================
+
+
+toggleMusic(){
+
+
+
+if(!this.$refs.audio){
+
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+if(this.playing){
+
+
+
+this.$refs.audio.pause();
+
+
+
+this.playing=false;
+
+
+
+}else{
+
+
+
+this.$refs.audio.play();
+
+
+
+this.playing=true;
+
+
+
+}
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// NEXT TRACK
+// =========================
+
+
+nextTrack(){
+
+
+
+
+
+if(!this.playlist.length){
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+this.currentIndex++;
+
+
+
+
+
+
+
+if(this.currentIndex>=this.playlist.length){
+
+
+
+this.currentIndex=0;
+
+
+
+}
+
+
+
+
+
+
+
+this.playMusic(
+
+
+this.playlist[this.currentIndex]
+
+
+);
+
+
+
+
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// PREVIOUS TRACK
+// =========================
+
+
+previousTrack(){
+
+
+
+
+
+if(!this.playlist.length){
+
+
+
+return;
+
+
+
+}
+
+
+
+
+
+
+this.currentIndex--;
+
+
+
+
+
+
+
+if(this.currentIndex<0){
+
+
+
+this.currentIndex=this.playlist.length-1;
+
+
+
+}
+
+
+
+
+
+
+
+this.playMusic(
+
+
+this.playlist[this.currentIndex]
+
+
+);
+
+
+
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// AUDIO PROGRESS
+// =========================
+
+
+updateProgress(){
+
+
+
+
+
+if(!this.$refs.audio){
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+const audio=this.$refs.audio;
+
+
+
+
+
+
+
+this.progress=(
+
+
+audio.currentTime /
+
+audio.duration
+
+)*100;
+
+
+
+
+
+
+
+this.currentTime=this.formatTime(
+
+
+audio.currentTime
+
+
+);
+
+
+
+
+
+
+this.duration=this.formatTime(
+
+
+audio.duration
+
+
+);
+
+
+
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// CHANGE PROGRESS
+// =========================
+
+
+changeProgress(){
+
+
+
+
+
+if(!this.$refs.audio){
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+const audio=this.$refs.audio;
+
+
+
+
+
+
+
+audio.currentTime=(
+
+
+
+this.progress / 100
+
+
+
+)
+
+*
+
+audio.duration;
+
+
+
+
+
+
+},
+
+
+
+
+
+
+
+// =========================
+// TIME FORMAT
+// =========================
+
+
+formatTime(seconds){
+
+
+
+
+
+if(isNaN(seconds)){
+
+
+
+return "0:00";
+
+
+}
+
+
+
+
+
+
+
+const min=Math.floor(seconds/60);
+
+
+
+const sec=Math.floor(seconds%60)
+
+.toString()
+
+.padStart(2,"0");
+
+
+
+
+
+
+
+return `${min}:${sec}`;
+
+
+
+},
+
+
+
+
+// =========================
+// ADD HISTORY
+// =========================
+
+
+addToHistory(track){
+
+
+
+if(!this.currentUser){
+
+
+
+return;
+
+
+
+}
+
 
 
 
@@ -1097,27 +1590,21 @@ this.currentUser.history=[];
 
 
 
-let exists=this.currentUser.history.find(
-
-
-
-song=>song.title===track.title
-
-
-
-);
+this.currentUser.history.unshift(track);
 
 
 
 
 
 
-
-if(!exists){
-
+// éviter trop de musiques
 
 
-this.currentUser.history.push(track);
+if(this.currentUser.history.length>20){
+
+
+
+this.currentUser.history.pop();
 
 
 
@@ -1133,40 +1620,35 @@ this.saveUser();
 
 
 
+},
+
+
+
+
+
+
+
+
+
+
+// =========================
+// SAVE CURRENT TRACK HISTORY
+// =========================
+
+
+saveTrackHistory(){
+
+
+
+if(this.currentTrack){
+
+
+
+this.addToHistory(this.currentTrack);
+
+
+
 }
-
-
-
-
-
-
-
-
-
-this.$nextTick(()=>{
-
-
-
-
-
-if(this.$refs.audio){
-
-
-
-this.$refs.audio.play();
-
-
-
-this.playing=true;
-
-
-
-}
-
-
-
-});
-
 
 
 
@@ -1180,16 +1662,17 @@ this.playing=true;
 
 
 
-// =====================
-// PLAY / PAUSE
-// =====================
+
+// =========================
+// CLEAR FAVORITES
+// =========================
 
 
-toggleMusic(){
+clearFavorites(){
 
 
 
-if(!this.$refs.audio){
+if(!this.currentUser){
 
 
 
@@ -1205,33 +1688,11 @@ return;
 
 
 
-if(this.playing){
+this.currentUser.favorites=[];
 
 
 
-this.$refs.audio.pause();
-
-
-
-}
-
-else{
-
-
-
-this.$refs.audio.play();
-
-
-
-}
-
-
-
-
-
-
-
-this.playing=!this.playing;
+this.saveUser();
 
 
 
@@ -1245,443 +1706,13 @@ this.playing=!this.playing;
 
 
 
-// =====================
-// NEXT
-// =====================
 
-
-nextTrack(){
-
-
-
-if(this.playlist.length===0){
-
-
-
-return;
-
+// =========================
+// END METHODS
+// =========================
 
 
 }
-
-
-
-
-
-
-let index=this.playlist.findIndex(
-
-
-
-song=>song.title===this.currentTrack.title
-
-
-
-);
-
-
-
-
-
-
-
-let next=this.playlist[index+1];
-
-
-
-
-
-
-if(!next){
-
-
-
-next=this.playlist[0];
-
-
-
-}
-
-
-
-
-
-
-this.playMusic(next);
-
-
-
-},
-
-
-
-
-
-
-
-
-
-// =====================
-// PREVIOUS
-// =====================
-
-
-previousTrack(){
-
-
-
-if(this.playlist.length===0){
-
-
-
-return;
-
-
-
-}
-
-
-
-
-
-
-
-let index=this.playlist.findIndex(
-
-
-
-song=>song.title===this.currentTrack.title
-
-
-
-);
-
-
-
-
-
-
-
-let previous=this.playlist[index-1];
-
-
-
-
-
-
-
-if(!previous){
-
-
-
-previous=this.playlist[this.playlist.length-1];
-
-
-
-}
-
-
-
-
-
-
-this.playMusic(previous);
-
-
-
-},
-
-
-
-
-
-
-
-
-
-// =====================
-// UPDATE PROGRESS
-// =====================
-
-
-updateProgress(){
-
-
-
-let audio=this.$refs.audio;
-
-
-
-
-
-if(!audio){
-
-
-
-return;
-
-
-
-}
-
-
-
-
-
-
-
-if(audio.duration){
-
-
-
-this.progress=(
-
-
-
-audio.currentTime /
-
-audio.duration
-
-
-
-)*100;
-
-
-
-}
-
-
-
-
-
-
-
-this.currentTime=this.formatTime(
-
-
-
-audio.currentTime
-
-
-
-);
-
-
-
-
-
-
-
-this.duration=this.formatTime(
-
-
-
-audio.duration
-
-
-
-);
-
-
-
-},
-
-
-
-
-
-
-
-
-
-// =====================
-// CHANGE POSITION
-// =====================
-
-
-changeProgress(){
-
-
-
-let audio=this.$refs.audio;
-
-
-
-
-
-
-
-if(audio && audio.duration){
-
-
-
-audio.currentTime=
-
-
-
-(this.progress/100)
-
-*
-
-audio.duration;
-
-
-
-}
-
-
-
-},
-
-
-
-
-
-
-
-// =====================
-// FORMAT TIME
-// =====================
-
-
-formatTime(seconds){
-
-
-
-if(isNaN(seconds)){
-
-
-
-return "0:00";
-
-
-
-}
-
-
-
-
-
-
-let minutes=Math.floor(seconds/60);
-
-
-
-
-
-let sec=Math.floor(seconds%60);
-
-
-
-
-
-
-
-if(sec<10){
-
-
-
-sec="0"+sec;
-
-
-
-}
-
-
-
-
-
-
-
-return minutes+":"+sec;
-
-
-
-},
-
-
-
-
-// =====================
-// CLOSE METHODS
-// =====================
-
-
-},
-
-
-
-
-
-
-
-// =====================
-// CREATED
-// =====================
-
-
-created(){
-
-
-
-
-
-// récupérer les utilisateurs
-
-
-let savedUsers = localStorage.getItem("users");
-
-
-
-
-if(savedUsers){
-
-
-
-this.users = JSON.parse(savedUsers);
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// récupérer utilisateur connecté
-
-
-let savedUser = localStorage.getItem("currentUser");
-
-
-
-
-
-
-if(savedUser){
-
-
-
-this.currentUser = JSON.parse(savedUser);
-
-
-
-}
-
-
-
-
-
-
-
-},
-
-
-
 
 
 
