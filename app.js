@@ -1060,6 +1060,20 @@ this.page="artistDetail";
 
 playMusic(track){
 
+    // Construire la playlist une seule fois
+    this.playlist = [];
+
+    this.albums.forEach(album=>{
+        album.tracks.forEach(song=>{
+            this.playlist.push(song);
+        });
+    });
+
+    // Trouver l'index de la musique actuelle
+    this.currentIndex = this.playlist.findIndex(
+        song => song.title === track.title
+    );
+
     this.currentTrack = track;
     this.showPlayer = true;
 
@@ -1068,9 +1082,7 @@ playMusic(track){
         const audio = this.$refs.audio;
 
         audio.pause();
-
         audio.load();
-
         audio.play();
 
         this.playing = true;
@@ -1160,7 +1172,8 @@ nextTrack(){
         this.currentIndex = 0;
     }
 
-    this.currentTrack = this.playlist[this.currentIndex];
+    const next = this.playlist[this.currentIndex];
+    this.playMusic(next);
 
     this.$nextTick(()=>{
 
@@ -1192,7 +1205,8 @@ previousTrack(){
         this.currentIndex = this.playlist.length - 1;
     }
 
-    this.currentTrack = this.playlist[this.currentIndex];
+    const previous = this.playlist[this.currentIndex];
+    this.playMusic(previous);
 
     this.$nextTick(()=>{
 
