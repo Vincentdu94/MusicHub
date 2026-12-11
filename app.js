@@ -179,7 +179,7 @@ genre:"Pop",
 description:"Album After Hours.",
 
 
-image:"images/og1.jpg",
+image:"images/afterhours.jpeg",
 
 
 tracks:[
@@ -194,7 +194,7 @@ title:"Blinding Lights",
 artist:"The Weeknd",
 
 
-audio:"audio/blinding.mp3"
+audio:"audio/The Weeknd - Blinding Lights (Lyrics).mp3"
 
 
 },
@@ -210,7 +210,7 @@ title:"Save Your Tears",
 artist:"The Weeknd",
 
 
-audio:"audio/save.mp3"
+audio:"audio/The Weeknd - Save Your Tears (Lyrics).mp3"
 
 
 }
@@ -247,7 +247,7 @@ genre:"Rap",
 description:"Album UTOPIA.",
 
 
-image:"https://i.scdn.co/image/ab67616d0000b2737d4a8d8c4b3f8e7e5f7a1c9d",
+image:"images/utopia.jpg",
 
 
 tracks:[
@@ -263,7 +263,7 @@ title:"FE!N",
 artist:"Travis Scott",
 
 
-audio:"audio/fein.mp3"
+audio:"audio/Travis Scott - FE!N (Lyrics).mp3"
 
 
 },
@@ -326,7 +326,7 @@ genre:"Pop / R&B",
 bio:"Artiste canadien.",
 
 
-image:"https://i.scdn.co/image/ab6761610000e5eb"
+image:"images/og1.jpg"
 
 },
 
@@ -345,7 +345,7 @@ genre:"Rap",
 bio:"Rappeur américain.",
 
 
-image:"https://i.scdn.co/image/ab6761610000e5eb"
+image:"images/Travis_Scott.webp"
 
 }
 
